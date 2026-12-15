@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📦 下载最新版 Mekainism / 查看更新日志
+    url: https://github.com/LtSeed/Mekainism/releases/latest
+    about: 提交问题前，建议先通过「关于 → 检查更新…」或在 Release 页确认是否为最新版本。

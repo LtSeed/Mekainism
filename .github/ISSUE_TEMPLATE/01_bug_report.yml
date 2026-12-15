@@ -1,0 +1,69 @@
+name: "🐛 缺陷报告 (Bug Report)"
+description: "反馈界面异常、建模错误、标准件/刀具几何问题、工程图或安装更新故障"
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提交反馈！您可以在 Mekainism 中点击 **「关于 → 反馈 → 复制当前环境诊断信息」**，然后直接粘贴到下方环境栏中。
+  - type: input
+    id: version
+    attributes:
+      label: "Mekainism 版本号"
+      description: "可在「关于 → 关于 Mekainism」查看"
+      placeholder: "例如：v3.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: "所属功能模块"
+      options:
+        - "3D 视口 / 几何内核 (OCCT / Manifold)"
+        - "3D 草图 / 基准 / 特征建模"
+        - "工业标准件库 (3,007 项 / JAR 插件)"
+        - "CNC 刀具库 / DFM 可加工性检查"
+        - "工程图 / 渲染 / 仿真"
+        - "AI 智能建模 / 路由与模型配置"
+        - "后台任务 / SSH 远程算力委托"
+        - "安装程序 / 自动检查更新"
+        - "其他"
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: "运行环境信息"
+      description: "操作系统、显卡型号、内存大小（可直接粘贴软件内复制的环境诊断信息）"
+      placeholder: |
+        - OS: Windows 11 x64
+        - GPU: RTX 4070 / 集成显卡
+        - RAM: 32 GB
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "复现步骤"
+      description: "请尽量给出清晰、可稳定复现的操作步骤"
+      placeholder: |
+        1. 打开/新建项目...
+        2. 点击...
+        3. 观察到异常...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: "期望行为 vs 实际结果"
+      placeholder: |
+        - 期望：...
+        - 实际：...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "截图 / 错误日志 / 最小复现代码（可选）"
+      description: "可将截图直接拖入输入框，或粘贴 `%USERPROFILE%\\.3dm4j-studio\\logs\\` 中的报错堆栈"

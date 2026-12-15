@@ -1,0 +1,31 @@
+name: "⚡ 卡顿 / 崩溃 / 几何内核异常"
+description: "上报 UI 卡死、几何重建缓慢、内存飙升、闪退或后台进程残留问题"
+title: "[Perf/Crash] "
+labels: ["performance", "bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: "Mekainism 版本号"
+      placeholder: "例如：v3.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: "硬件与系统环境"
+      placeholder: "CPU 核心数 / 内存 / 显卡 / Windows 版本（可从「关于 → 反馈 → 复制当前环境诊断信息」一键获取）"
+    validations:
+      required: true
+  - type: textarea
+    id: trigger
+    attributes:
+      label: "触发卡顿或崩溃的具体操作"
+      placeholder: "例如：打开含 80 个零件的装配体后点击草图 / 切换基准面 / 打开供应商大类页..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "崩溃日志 / 诊断输出（可选）"
+      description: "如有 `hs_err_pid*.log` 或 `%USERPROFILE%\\.3dm4j-studio\\logs\\` 日志，请粘贴关键内容"

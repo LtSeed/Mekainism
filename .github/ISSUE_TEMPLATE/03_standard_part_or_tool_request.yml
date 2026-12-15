@@ -1,0 +1,42 @@
+name: "🔩 标准件 / 厂商 / CNC 刀具补充申请"
+description: "申请收录新的工业大厂、标准件小类、内部构造件或 CNC 商业刀具系列"
+title: "[Catalog] "
+labels: ["catalog-request"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "申请补充类型"
+      options:
+        - "工业标准件（外观与接口包络）"
+        - "工业标准件（含内部机械/热构造多体建模）"
+        - "整机级大组件（机械臂 / 协作臂 / AMR / 激光器 / 冷水机等）"
+        - "CNC 刀具 / 刀柄商业品牌系列"
+        - "现有标准件尺寸表或几何纠错"
+    validations:
+      required: true
+  - type: input
+    id: vendor
+    attributes:
+      label: "厂商名称（中文 / 英文）"
+      placeholder: "例如：正泰 CHINT / 亚德客 AirTAC / 怡合达 YHD / 奥比中光 Orbbec"
+    validations:
+      required: true
+  - type: input
+    id: series
+    attributes:
+      label: "产品大类与系列型号"
+      placeholder: "例如：NXB-63 微型断路器 / SC 标准气缸 / D435i 深度相机"
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: "官方参考资料链接（官网 / 选型样本 PDF / 开源 STEP 或 URDF）"
+      description: "提供官方尺寸手册或公开 3D 参考链接可大幅加速收录与验收"
+      placeholder: "https://..."
+  - type: textarea
+    id: notes
+    attributes:
+      label: "重点关注接口与参数（可选）"
+      placeholder: "例如：安装孔距、DIN 导轨卡槽、法兰止口、气口螺纹、散热/动力学代理参数等"

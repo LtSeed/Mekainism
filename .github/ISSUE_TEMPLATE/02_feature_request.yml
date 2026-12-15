@@ -1,0 +1,37 @@
+name: "💡 功能建议 (Feature Request)"
+description: "提出新功能构想、工作流改进、UI/快捷键交互优化建议"
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: "建议涉及的模块"
+      options:
+        - "实体建模 / 草图 / 装配配合"
+        - "标准件与供应商双索引体验"
+        - "CNC 刀具与工艺仿真"
+        - "工程图与 BOM 导出"
+        - "AI 助手与工作流自动化"
+        - "快捷键 / 界面视觉与主题"
+        - "其他"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "使用场景与痛点"
+      description: "描述您在实际机械设计/工程工作流中遇到了什么不便"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "期望的解决方案或交互方式"
+      description: "您希望 Mekainism 如何实现该功能？（可附图示或参考经典 CAD 交互习惯）"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: "补充说明（可选）"
