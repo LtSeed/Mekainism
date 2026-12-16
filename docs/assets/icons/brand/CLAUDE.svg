@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">
+  <path d="M 17.01 14.64 L 24.96 16.33" fill="none" stroke="#F59E6C" stroke-width="2.89" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 15.68 16.58 L 18.57 21.04" fill="none" stroke="#F59E6C" stroke-width="2.89" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 13.36 17.01 L 11.67 24.96" fill="none" stroke="#F59E6C" stroke-width="2.89" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 11.42 15.68 L 6.96 18.57" fill="none" stroke="#F59E6C" stroke-width="2.89" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 10.99 13.36 L 3.04 11.67" fill="none" stroke="#F59E6C" stroke-width="2.89" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 12.32 11.42 L 9.43 6.96" fill="none" stroke="#F59E6C" stroke-width="2.89" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 14.64 10.99 L 16.33 3.04" fill="none" stroke="#F59E6C" stroke-width="2.89" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 16.58 12.32 L 21.04 9.43" fill="none" stroke="#F59E6C" stroke-width="2.89" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 16.63 14 C 16.63 15.45 15.45 16.63 14 16.63 C 12.55 16.63 11.38 15.45 11.38 14 C 11.38 12.55 12.55 11.38 14 11.38 C 15.45 11.38 16.63 12.55 16.63 14 Z" fill="#F59E6C" stroke="none"/>
+</svg>

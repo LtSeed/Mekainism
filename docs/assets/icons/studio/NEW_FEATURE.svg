@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">
+  <path d="M 12.32 11.76 L 22.4 15.68 L 12.32 19.6 L 2.24 15.68 Z" fill="none" stroke="currentColor" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 2.24 15.68 L 12.32 19.6 L 12.32 26.32 L 2.24 22.4 Z" fill="none" stroke="currentColor" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 12.32 19.6 L 22.4 15.68 L 22.4 22.4 L 12.32 26.32 Z" fill="none" stroke="currentColor" stroke-width="1.46" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 17.08 6.72 C 17.08 7.88 14.95 8.82 12.32 8.82 C 9.69 8.82 7.56 7.88 7.56 6.72 C 7.56 5.56 9.69 4.62 12.32 4.62 C 14.95 4.62 17.08 5.56 17.08 6.72 Z" fill="none" stroke="#FFFFFF" stroke-width="1.59" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.67 2.16"/>
+  <path d="M 7.56 6.72 L 7.56 15.68" fill="none" stroke="#FFFFFF" stroke-width="1.59" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.67 2.16"/>
+  <path d="M 17.08 6.72 L 17.08 15.68" fill="none" stroke="#FFFFFF" stroke-width="1.59" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.67 2.16"/>
+  <path d="M 7.56 15.68 C 7.56 16.84 9.69 17.78 12.32 17.78 C 14.95 17.78 17.08 16.84 17.08 15.68" fill="none" stroke="#FFFFFF" stroke-width="1.59" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.67 2.16"/>
+  <path d="M 18.48 5.6 L 26.32 5.6" fill="none" stroke="#4ADE80" stroke-width="2.29" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22.4 1.68 L 22.4 9.52" fill="none" stroke="#4ADE80" stroke-width="2.29" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
