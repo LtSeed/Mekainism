@@ -37,12 +37,12 @@
 
 ## 下载与安装
 
-前往 [GitHub Releases](https://github.com/LtSeed/Mekainism/releases/latest) 下载最新版本（**v3.2.0**）：
+前往 [GitHub Releases](https://github.com/LtSeed/Mekainism/releases/latest) 下载最新版本（**v3.2.1**）：
 
 | 发行文件 | 适用场景 | 说明 |
 |---|---|---|
-| `Mekainism-3.2.0-win-x64-Setup.exe` | **推荐（Windows 安装向导）** | 自包含全量安装包，支持**完整安装 / 精简安装 / 自定义勾选内置标准件库与 CNC 刀具库**，自动检测旧版本并安全清理残留覆盖升级 |
-| `Mekainism-3.2.0-win-x64-Portable.zip` | 绿色便携版 | 解压后直接运行 `Mekainism.exe`，无需管理员权限 |
+| `Mekainism-3.2.1-win-x64-Setup.exe` | **推荐（Windows 安装向导）** | 自包含全量安装包，支持**完整安装 / 精简安装 / 自定义勾选内置标准件库与 CNC 刀具库**，自动检测旧版本并安全清理残留覆盖升级 |
+| `Mekainism-3.2.1-win-x64-Portable.zip` | 绿色便携版 | 解压后直接运行 `Mekainism.exe`，无需管理员权限 |
 | `SHA256SUMS.txt` | 完整性校验 | 发行文件的 SHA-256 校验值 |
 
 > 独立标准件扩展包（3,007 项）与 CNC 刀具扩展包（16 大类）已内置于安装包可选组件中，也可在 [v3.0.0 Release](https://github.com/LtSeed/Mekainism/releases/tag/v3.0.0) 按需单独下载并解压至 `%USERPROFILE%\.3dm4j-studio\standard-packages\dropins\` 或 `tool-packages\dropins\`。
@@ -55,6 +55,11 @@
 ---
 
 ## 版本记录
+
+### v3.2.1 (2026-12-17)
+- **全开源工程 3D 格式与 STEP 分版本支持**：支持 21 种开源/开放 3D 工程格式双向导入导出（STEP 5 版本 / STEPZ / IGES / BREP / STL / 3MF / AMF / OBJ+MTL / GLB / glTF / PLY / OFF / VRML / X3D / COLLADA / VTK / Gmsh MSH / DXF 3D / OpenSCAD），STEP 原生支持区分导出与自动识别 AP242 / AP214 IS / AP214 DIS / AP214 CD / AP203。
+- **标准件孔底麻花钻圆锥可选建模**：螺钉内六角孔与盲螺纹孔新增 118° 麻花钻圆锥建模开关（默认不选）。
+- **曲面分界线光照与纹理断裂修复**：新增曲面周期缝平滑法线焊接与 $C^2$ 连续三平面微纹理混合，消除圆柱、螺纹、齿轮曲面分界线的光照与纹理断层。
 
 ### v3.2.0 (2026-12-16)
 - **IDEA 风格右侧插件系统与全量外置语言包**：新增独立 `URLClassLoader` 插件热安装/启停/卸载、右侧插件边栏与停靠面板（内置 BOM 与柔体统计插件支持缓存与编译双路径自动同步），以及 100% 键值对齐的 `zh-CN` / `en-US` 外置语言包。
