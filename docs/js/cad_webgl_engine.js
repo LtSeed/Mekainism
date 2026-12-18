@@ -709,8 +709,8 @@
         float dashMask = 1.0 - smoothstep(5.0, 5.9, dashPos);
         lineMask *= dashMask;
       }
-      vec3 baseCap = mix(uBaseColor, vec3(0.14, 0.20, 0.29), uHatchMode == 2 ? 0.55 : 0.36);
-      vec3 ink = uHatchMode == 1 ? uHatchTint : mix(uHatchTint, vec3(0.55, 0.66, 0.80), 0.45);
+      vec3 baseCap = uHatchMode == 1 ? uHatchTint * 0.62 : uBaseColor * 0.39;
+      vec3 ink = uHatchMode == 1 ? vec3(1.0, 0.78, 0.55) : vec3(0.75, 0.78, 0.81);
       vec3 col = mix(baseCap, ink, lineMask * (uHatchMode == 1 ? 0.85 : 0.62));
       FragColor = vec4(col, 1.0);
       return;
@@ -743,9 +743,10 @@
 
     // Studio hemisphere ambient + crisp Fresnel rim
     float skyFactor = N.y * 0.5 + 0.5;
-    vec3 envAmb = mix(vec3(0.07, 0.09, 0.14), vec3(0.24, 0.30, 0.40), skyFactor) * albedo;
+    vec3 envAmb = mix(vec3(0.02), vec3(0.29), skyFactor) * albedo;
     float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.5);
-    vec3 envSpec = mix(vec3(0.12, 0.22, 0.34), vec3(0.33, 0.87, 0.76), fresnel * 0.55) * (1.0 - rough * 0.65) * (0.25 + 0.75 * uMetallic);
+    float strip = smoothstep(.60,.85,abs(reflect(-V,N).y));
+    vec3 envSpec = (vec3(0.014 + fresnel*0.32) + strip*albedo*0.58) * (1.0 - rough * 0.65) * (0.10 + 0.90 * uMetallic);
 
     vec3 color = envAmb + envSpec + Lo;
     // ACES-inspired filmic tonemap
@@ -944,7 +945,7 @@
       const h = this.canvas.height;
       gl.viewport(0, 0, w, h);
 
-      gl.clearColor(0.055, 0.075, 0.115, 1.0);
+      gl.clearColor(0.075, 0.08, 0.09, 1.0);
       gl.clearStencil(128);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
@@ -1016,20 +1017,18 @@
             color: [0.88, 0.91, 0.96], metal: 0.96, rough: 0.09, micro: 0, hatchIdx: 2, skipSectionCap: true
           });
         }
-      } else {
+      } else if (focus !== 'cable') {
         // Full 3-Stage Helical Gearbox + Bearings + Housing + Optional Cable / CNC
         const x1 = -44 - ex * 0.5, x2 = 0, x3 = 48 + ex * 0.5;
         const r1 = spin * 1.75;
         const r2 = -r1 * (16 / 28);
         const r3 = -r2 * (28 / 22);
 
-        if (focus !== 'cable') {
-          parts.push({
-            id: 'housing', mesh: this.housing,
-            model: mat4FromTRS(0, -ex * 0.45, -ex * 0.35, [0, 1, 0], 0),
-            color: [0.34, 0.40, 0.49], metal: 0.62, rough: 0.44, micro: micro ? 2 : 0, hatchIdx: 0
-          });
-        }
+        parts.push({
+          id: 'housing', mesh: this.housing,
+          model: mat4FromTRS(0, -ex * 0.45, -ex * 0.35, [0, 1, 0], 0),
+          color: [0.34, 0.40, 0.49], metal: 0.62, rough: 0.44, micro: micro ? 2 : 0, hatchIdx: 0
+        });
 
         // Input shaft + pinion
         parts.push({
@@ -1117,7 +1116,7 @@
         });
         parts.push({
           id: 'cableJacket', mesh: cab.jacket, model: cModel,
-          color: [0.16, 0.56, 0.52], metal: 0.08, rough: 0.62, micro: 0, hatchIdx: 5, skipSectionCap: true
+          color: [0.96, 0.092, 0.004], metal: 0.08, rough: 0.52, micro: 0, hatchIdx: 5, skipSectionCap: true
         });
         parts.push({
           id: 'cableTerminals', mesh: cab.terminals, model: cModel,
@@ -1187,7 +1186,7 @@
         if (!p.mesh.edgeVao) continue;
         const isSelected = !selId || p.id === selId || p.id.startsWith(selId);
         const edgeCol = isSelected && selId
-          ? [0.33, 0.87, 0.76, 0.75]
+          ? [1, 0.45, 0.19, 0.75]
           : [0.06, 0.09, 0.14, 0.58];
         this._drawLinesRaw(vp, p.model, p.mesh.edgeVao, p.mesh.edgeVertCount, edgeCol, clipOn, clipPlane, false);
       }
@@ -1230,15 +1229,6 @@
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, capNorm);
 
       const hatchAngles = [45, -45, 32, -32, 58, -58, 40];
-      const hatchTints = [
-        [0.33, 0.87, 0.76],
-        [0.24, 0.72, 0.96],
-        [0.45, 0.82, 0.95],
-        [0.95, 0.72, 0.34],
-        [0.36, 0.85, 0.65],
-        [0.58, 0.68, 0.96],
-        [0.33, 0.87, 0.76]
-      ];
 
       gl.useProgram(this.surfProg);
       gl.enable(gl.STENCIL_TEST);
@@ -1276,11 +1266,11 @@
         gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
 
         const angRad = (hatchAngles[p.hatchIdx % hatchAngles.length] * Math.PI) / 180;
-        const tint = hatchTints[p.hatchIdx % hatchTints.length];
+        const tint = selId ? [1, 0.38, 0.08] : p.color;
         gl.uniform1i(gl.getUniformLocation(this.surfProg, 'uClipEnable'), 0);
         gl.uniform1i(gl.getUniformLocation(this.surfProg, 'uHatchMode'), hatchMode);
         gl.uniform2f(gl.getUniformLocation(this.surfProg, 'uHatchDir'), Math.cos(angRad), Math.sin(angRad));
-        gl.uniform1f(gl.getUniformLocation(this.surfProg, 'uHatchPeriod'), isActiveSelf ? 7.5 : 8.5);
+        gl.uniform1f(gl.getUniformLocation(this.surfProg, 'uHatchPeriod'), isActiveSelf ? 11 : 13);
         gl.uniform3fv(gl.getUniformLocation(this.surfProg, 'uHatchTint'), tint);
         gl.uniform3fv(gl.getUniformLocation(this.surfProg, 'uBaseColor'), p.color);
         gl.uniformMatrix4fv(gl.getUniformLocation(this.surfProg, 'uModel'), false, mat4Identity());

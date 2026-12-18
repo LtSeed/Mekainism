@@ -1,636 +1,235 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mekainism v3.2.1 — 参数化三维机械设计、工业标准件与多物理场智能仿真工作台</title>
-  <meta name="description" content="Mekainism v3.2.1：集成 OpenCASCADE 8.0.2 精确 B-Rep 与 Manifold 4.1.0 水密网格双几何内核，内置 OpenCode 多模态智能引擎、3,007 项即插即用标准件库、16 大类 CNC 刀具库、柔性体线缆与轴承专项动力学及 IDEA 风格插件系统。" />
-  <link rel="icon" type="image/svg+xml" href="assets/icons/mekainism.svg" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mekainism — AI 参数化机械 CAD</title>
+  <meta name="description" content="在 Mekainism 里圈选零件，让 AI 协助建模，用草图和代码精调参数。在线拆装传动组件，试试齿轮改孔和轴承运动。Windows x64 公开测试版。">
+  <link rel="icon" href="assets/icons/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/drive.js"></script>
+  <script defer src="js/cad_webgl_engine.js"></script>
+  <script defer src="app.js"></script>
 </head>
-<body>
-  <div class="cad-grid-bg" aria-hidden="true"></div>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 4.3 10.5 3v8H2zm10-1.5L22 1.3V11H12zM2 12.5h8.5v8L2 19.3zm10 0h10v9.8l-10-1.6z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="2" d="M7 4.8v14.4l12-7.2z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 6v12m8-12v12"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="wire" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M3 17l9-5m0 0 9 5M12 2v10"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M4 16C-1 9 4 5 12 5c6 0 10 2 10 6 0 3-4 5-9 5H9m3-3-3 3 3 3"/><path d="M6 9v4M18 9v4"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 6M4 4v6h6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="tools" viewBox="0 0 24 24"><path d="M8 2h8v6l2 2v3H6v-3l2-2zm2 11v9h4v-9m-4 5 4-3m-4 6 4-3M8 8h8"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v5h5m-8 4-3 3 3 3m2 0 3-3-3-3"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 19v3m6-3v3"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+  </svg>
 
-  <!-- ─── Sticky Glass Navigation ─────────────────────────────────────────── -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <img src="assets/icons/mekainism.svg" alt="Mekainism Logo" />
-        <span>Mekainism</span>
-        <span class="ver-pill">v3.2.1 公测版</span>
-      </a>
-
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#theater" data-en="Video Theater">功能短片剧场</a>
-        <a href="#all-videos" data-en="Feature Reels">全功能演示集</a>
-        <a href="#sandbox" data-en="Live 3D Sandbox">实时 3D 沙盒</a>
-        <a href="#ecosystem" data-en="Parts &amp; Terminals">标准件与端子库</a>
-        <a href="#developer" data-en="Hybrid &amp; Plugin SDK">代码与插件 SDK</a>
-        <a href="#download" data-en="Download">下载安装</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#top"><img src="assets/icons/mark.svg" alt="">Mekainism</a>
+      <nav id="links" aria-label="导航">
+        <a href="#top" data-en="Overview">产品概览</a>
+        <a href="#sandbox" data-en="Playground">在线体验</a>
+        <a href="#ecosystem" data-en="Features">核心功能</a>
+        <a href="#developer" data-en="Developers">开发者</a>
       </nav>
-
-      <div class="nav-actions">
-        <button class="btn btn-ghost btn-sm" id="langSwitchBtn" type="button">简体中文 / EN</button>
-        <a href="#download" class="btn btn-primary btn-sm" data-en="Download v3.2.1">免费下载 v3.2.1</a>
+      <div class="actions">
+        <button id="language"><svg><use href="#globe"/></svg><span data-en="中">EN</span></button>
+        <a class="button small" href="#download"><svg><use href="#download-icon"/></svg><span data-en="Download">免费下载</span></a>
+        <button class="menu" aria-controls="links" aria-expanded="false" aria-label="菜单"><svg><use href="#menu"/></svg></button>
       </div>
     </div>
   </header>
 
-  <!-- ─── Hero Section + Animated Blueprint Particles + Flagship 60fps Reel ─ -->
-  <section class="hero" id="top">
-    <canvas id="heroParticles" aria-hidden="true"></canvas>
-    <div class="container hero-content">
-      <div class="eyebrow">
-        <span class="pulse-dot"></span>
-        <span data-en="Mekainism v3.2.1 Public Beta · OCCT 8.0.2 B-Rep × Manifold 4.1.0 × OpenCode AI">Mekainism v3.2.1 正式发布 · OCCT 8.0.2 精确 B-Rep × Manifold 4.1.0 × OpenCode 多模态智能引擎</span>
-      </div>
-
-      <h1 data-en="Next-Gen <span class='grad-text'>Parametric 3D Mechanical CAD, Standard Parts &amp; Multiphysics</span> Studio">
-        下一代<span class="grad-text">参数化三维机械设计、工业标准件与智能仿真</span>工作台
-      </h1>
-
-      <p class="hero-sub" data-en="Unifying Java/DSL/3D hybrid modeling, intelligent solid/dashed assembly section sketching, 3,007 pluggable standard part JARs, 1,483 CNC tools, B-spline 7-strand flexible copper cable harnesses, directional bearing kinematics, and an IDEA-style right-rail plugin ecosystem.">
-        深度融合代码 / DSL / 三维交互三模态实时建模、3D 草图全零件主次剖面（选中实线·其余虚线）、3,007 项双深度标准件 JAR、16 大类 CNC 刀具与 8 轴 DFM、柔性多层铜丝线缆与端子库、轴承纯滚动专项动力学，以及 IDEA 风格右侧插件系统。
-      </p>
-
-      <div class="hero-cta-row">
-        <a href="#download" class="btn btn-primary" data-en="⬇ Download for Windows x64 (v3.2.1)">⬇ 下载 Windows x64 安装包 (v3.2.1)</a>
-        <button class="btn btn-ghost" type="button" id="heroFullscreenBtn" data-en="▶ Fullscreen Product Reel (60 FPS)">▶ 全屏观看全景功能短片 (60 FPS)</button>
-        <a href="#sandbox" class="btn btn-ghost" data-en="✦ Interactive WebGL2 3D Sandbox">✦ 网页实时体验 3D 机械沙盒</a>
-      </div>
-
-      <!-- Telemetry Animated Counter Strip -->
-      <div class="stats-strip reveal">
-        <div class="stat-card">
-          <div class="stat-num" data-count="3007" data-comma="true">3,007</div>
-          <div class="stat-label" data-en="Pluggable Standard Part JARs">即插即用工业标准件 JAR</div>
-          <div class="stat-desc" data-en="2,388 envelope + 619 internal mechanism models">2,388 外观接口件 + 619 内部机械构造件</div>
+  <main>
+    <section class="hero">
+      <div class="wrap intro">
+        <div class="pitch">
+          <a class="release" href="https://github.com/LtSeed/Mekainism/releases/tag/v3.2.1">
+            <i></i><b data-en="AI Mechanical CAD">AI 机械 CAD</b><span data-en="v3.2.1 Public beta">v3.2.1 公开测试版</span><svg><use href="#arrow"/></svg>
+          </a>
+          <h1><span data-en="Describe it.">用一句话，</span><br><span data-en="Make it ">让机械</span><em data-en="move.">动起来。</em></h1>
+          <p data-en="Circle a gear and ask AI for six holes. Refine your design in Mekainism CAD with sketches or code, then run the assembly.">在 Mekainism 里圈出齿轮，告诉 AI「把减重孔改成六个」。用草图或代码精调尺寸，再试跑整套机构。</p>
+          <div class="cta">
+            <a class="button primary" href="#download"><svg><use href="#win"/></svg><span data-en="Get for Windows">免费下载</span></a>
+            <button class="button" id="watch"><svg><use href="#play"/></svg><span data-en="Watch film">观看短片</span><small>00:18</small></button>
+          </div>
+          <p class="platform">Windows 10 / 11 x64 <span>·</span> <span data-en="Free during public beta">公测期间全功能免费</span></p>
         </div>
-        <div class="stat-card">
-          <div class="stat-num" data-count="1483" data-comma="true">1,483</div>
-          <div class="stat-label" data-en="16-Category CNC Tools">16 大类商用 CNC 刀具</div>
-          <div class="stat-desc" data-en="216 series · 153 holders · 8-axis DFM check">216 系列 · 153 套刀柄 · 8 轴可制造性检查</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" data-count="1017" data-comma="true">1,017</div>
-          <div class="stat-label" data-en="Normalized Industrial Vendors">规范归一工业厂商索引</div>
-          <div class="stat-desc" data-en="3-tier category &amp; vendor dual navigation">大类(15) → 中类(80) → 小类双索引架构</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" data-count="26" data-suffix="+">26+</div>
-          <div class="stat-label" data-en="Rigid, Gear &amp; Soft Mates">刚性·传动与柔性装配配合</div>
-          <div class="stat-desc" data-en="Includes directional bearing &amp; gravity cable dynamics">支持轴承纯滚动与重力场柔体动力学</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" data-count="100" data-suffix="%">100%</div>
-          <div class="stat-label" data-en="External i18n &amp; IDEA Plugin SDK">外置语言包与右侧插件生态</div>
-          <div class="stat-desc" data-en="Hot-loadable external JARs &amp; live zh-CN / en-US">独立类加载器热插拔 JAR 与双语实时切换</div>
-        </div>
-      </div>
 
-      <!-- Flagship 60fps Hero Cinema Video -->
-      <div class="hero-cinema reveal">
-        <div class="hero-cinema-inner">
-          <video
-            id="heroMainVideo"
-            src="assets/videos/01-hero-overview.mp4"
-            poster="assets/videos/01-hero-overview-poster.jpg"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="auto"
-          ></video>
-          <div class="cinema-bar">
-            <button class="btn btn-ghost btn-sm" type="button" id="heroPlayToggle">暂停</button>
-            <div class="cinema-progress-track" id="heroProgressTrack" title="点击跳转播放进度">
-              <div class="cinema-progress-fill" id="heroProgressFill"></div>
+        <div class="showcase">
+          <div class="model">
+            <svg class="draft" viewBox="0 0 900 636" aria-hidden="true">
+              <g transform="translate(450 357) rotate(-27)">
+                <path stroke-dasharray="28 5 3 5" d="M-550 0H550"/>
+                <ellipse rx="177" ry="279"/>
+                <ellipse rx="187" ry="295" stroke-dasharray="1 9" stroke-width="5"/>
+                <path d="M0-316v44M0 272v44M-210 0h46m328 0h46"/>
+              </g>
+              <path d="M80 151h14m-7-7v14M812 526h14m-7-7v14M790 37h12m-6-6v12M163 567h14m-7-7v14"/>
+            </svg>
+            <img id="poster" src="assets/images/drive.webp" fetchpriority="high" alt="斜齿轮、滚珠轴承和阶梯轴的爆炸图">
+            <canvas id="drive" tabindex="0" aria-label="拖动或使用方向键旋转传动组件"></canvas>
+            <div class="labels">
+              <svg viewBox="0 0 900 636" aria-hidden="true">
+                <path d="M349 224 254 129H144M374 522l84 84h302"/>
+                <circle cx="349" cy="224" r="5"/><circle cx="374" cy="522" r="5"/>
+              </svg>
+              <a href="#sandbox" data-focus="gear" class="gear-tag"><span data-en="Helical gear">斜齿轮</span><svg><use href="#external"/></svg></a>
+              <a href="#sandbox" data-focus="bearing" class="bearing-tag"><span data-en="Ball bearing">深沟球轴承</span><svg><use href="#external"/></svg></a>
             </div>
-            <span id="heroTimeLabel" style="font-family:Consolas,monospace;font-size:12px;color:#54dfc2">0.0s / 8.0s · 60 FPS</span>
+          </div>
+          <div class="model-tools" hidden>
+            <div class="modes">
+              <button data-view="explode" aria-pressed="true"><svg><use href="#layers"/></svg><span data-en="Explode">爆炸图</span></button>
+              <button data-view="solid" aria-pressed="false"><svg><use href="#cube"/></svg><span data-en="Assemble">装配</span></button>
+              <button data-view="wire" aria-pressed="false"><svg><use href="#wire"/></svg><span data-en="Wire">线框</span></button>
+              <button class="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+              <button class="reset" aria-label="复位"><svg><use href="#reset"/></svg></button>
+            </div>
+            <span class="hint"><svg><use href="#orbit"/></svg><span data-en="Drag to orbit">拖动旋转</span></span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap metrics">
+        <div><svg><use href="#cube"/></svg><strong>3,007</strong><span data-en="Standard parts">工业标准件</span></div>
+        <div><svg><use href="#tools"/></svg><strong>1,483</strong><span data-en="CNC tools">CNC 刀具</span></div>
+        <div><svg><use href="#file"/></svg><strong>21</strong><span data-en="3D file formats">种三维交换格式</span></div>
+        <div><svg><use href="#chip"/></svg><strong data-en="Dual kernel">双内核</strong><span>OCCT + Manifold</span></div>
       </div>
     </div>
-  </section>
 
-  <!-- ─── Interactive 6-Chapter Short-Video Theater ───────────────────────── -->
-  <section class="section" id="theater">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-kicker">60 FPS INTERACTIVE WORKFLOW THEATER</div>
-        <h2 class="section-title" data-en="Six Core Engineering Workflows in High-Frame-Rate Short Videos">六大核心工程工作流 · 60 帧高清短视频剧场</h2>
-        <p class="section-desc" data-en="Click any chapter to inspect Mekainism's end-to-end mechanical design, AI co-modeling, standard parts, soft-body harnesses, bearing kinematics, and plugin architecture.">
-          点击左侧任一章节即可切换对应实机工作流短片，播放器支持自动连播与一键全屏放大检视细节。
-        </p>
-      </div>
-
-      <div class="theater-layout reveal">
-        <div class="chapter-list" role="tablist">
-          <button class="chapter-btn active" type="button">
-            <div class="chapter-top">
-              <span class="chapter-title">双内核协同与 3D 草图主次剖面</span>
-              <span class="chapter-num">01</span>
-            </div>
-            <div class="chapter-summary">始终贴图全部被切零件剖面：选中编辑零件显示实线剖面，其余零件自动切换为虚线剖面并保留基准面以下实体。</div>
-            <div class="chapter-progress"></div>
-          </button>
-
-          <button class="chapter-btn" type="button">
-            <div class="chapter-top">
-              <span class="chapter-title">OpenCode 智能引擎与原生视频多模态</span>
-              <span class="chapter-num">02</span>
-            </div>
-            <div class="chapter-summary">3D 魔法画笔涂画 + Ctrl 多选图素，支持向多模态大模型直传 MP4/WebM 视频 Token，并在标准件插入编译冲突时自动回滚自修复。</div>
-            <div class="chapter-progress"></div>
-          </button>
-
-          <button class="chapter-btn" type="button">
-            <div class="chapter-top">
-              <span class="chapter-title">3,007 标准件 JAR 与 16 类 CNC 刀具</span>
-              <span class="chapter-num">03</span>
-            </div>
-            <div class="chapter-summary">三级分类与 1,017 家规范厂商双索引，涵盖 619 项内部机械构造多体件、JAR 热插拔及 8 轴 CNC DFM 可制造性校核。</div>
-            <div class="chapter-progress"></div>
-          </button>
-
-          <button class="chapter-btn" type="button">
-            <div class="chapter-top">
-              <span class="chapter-title">柔性体、7 股铜丝线缆端子与 PBR 微纹理</span>
-              <span class="chapter-num">04</span>
-            </div>
-            <div class="chapter-summary">明确表达线缆/塑料/泡沫柔性体，支持免基准、AI、B 样条双把手与方程建模，分层铜丝建模、端子库悬停渲染及微纹理开关。</div>
-            <div class="chapter-progress"></div>
-          </button>
-
-          <button class="chapter-btn" type="button">
-            <div class="chapter-top">
-              <span class="chapter-title">重力场柔体动力学与轴承专项动力学</span>
-              <span class="chapter-num">05</span>
-            </div>
-            <div class="chapter-summary">轴承滚子无滑移纯滚动（FTF/BSF）、保持架面面随动、内外圈各自自由及正反向非对称轴向承力特性；支持重力场线缆摆动。</div>
-            <div class="chapter-progress"></div>
-          </button>
-
-          <button class="chapter-btn" type="button">
-            <div class="chapter-top">
-              <span class="chapter-title">国标工程图、IDEA 右侧插件与远程算力</span>
-              <span class="chapter-num">06</span>
-            </div>
-            <div class="chapter-summary">标准简化螺纹与剖视机械工程图；全部插件图标与面板统一停靠右侧（内置 BOM 实时统计）；全外置语言包与 SSH 算力一键重部署。</div>
-            <div class="chapter-progress"></div>
-          </button>
-        </div>
-
-        <div class="theater-stage">
-          <div class="theater-video-wrap">
-            <video
-              id="theaterVideo"
-              src="assets/videos/02-hybrid-3d-sketch.mp4"
-              poster="assets/videos/02-hybrid-3d-sketch-poster.jpg"
-              autoplay
-              muted
-              playsinline
-            ></video>
+    <section class="wrap block" id="sandbox">
+      <div class="kicker">PLAYGROUND</div>
+      <h2 data-en="What happens if you change one number?">改一个数，会发生什么？</h2>
+      <div class="lab">
+        <div class="experiments">
+          <button data-scene="gear" aria-pressed="true"><b>01</b><span data-en="Give the gear more holes">给齿轮再开几个孔</span><svg><use href="#arrow"/></svg></button>
+          <div class="setup">
+            <p data-en="Change the hole count. The array redistributes around the hub. Try changing the teeth and watch the profile rebuild.">拖动滑块，减重孔会沿轮毂重新均布。再改一下齿数，看看齿形怎么变。</p>
+            <label><span data-en="Holes">减重孔</span><output for="holes">6</output><input id="holes" type="range" min="3" max="8" value="6"></label>
+            <label><span data-en="Teeth">齿数</span><output for="teeth">32</output><input id="teeth" type="range" min="18" max="48" value="32"></label>
+            <a class="inline" id="fit" href="#top"><span data-en="Fit this gear into the assembly">装回首屏试转</span><svg><use href="#arrow"/></svg></a>
           </div>
-          <div class="theater-meta">
-            <div>
-              <div id="theaterCurrentTitle" style="font-weight:700;font-size:15px;margin-bottom:6px">
-                双内核协同建模 · 3D 空间草图与全零件主次剖面
-              </div>
-              <div class="tag-row" id="theaterTagRow"></div>
-            </div>
-            <button class="btn btn-ghost btn-sm" type="button" id="theaterExpandBtn">⤢ 全屏检视此短片</button>
+          <button data-scene="bearing" aria-pressed="false"><b>02</b><span data-en="Race the bearing cage">保持架能追上内圈吗？</span><svg><use href="#arrow"/></svg></button>
+          <div class="setup">
+            <p data-en="With a fixed outer race and pure rolling contact, the cage travels at about 38% of the inner race speed in this example.">固定外圈，给内圈加速。按这个轴承的节圆和滚珠尺寸，纯滚动时保持架转速约为内圈的 38%。</p>
+            <label><span data-en="Inner race">内圈转速</span><output for="rpm">30 rpm</output><input id="rpm" type="range" min="0" max="120" step="5" value="30"></label>
+            <label><span data-en="Cage">保持架转速</span><output id="cage" for="rpm"></output></label>
+          </div>
+          <button data-scene="cable" aria-pressed="false"><b>03</b><span data-en="Double the gravity">把线束放进两倍重力场</span><svg><use href="#arrow"/></svg></button>
+          <div class="setup">
+            <p data-en="Both terminals stay in place. Change gravity and compare how far the cable sags and swings.">两端的位置不变。切换重力，比较线缆中段的下垂和摆动幅度。</p>
+            <div class="options"><button data-gravity="0">0 g</button><button data-gravity="1" aria-pressed="true">1 g</button><button data-gravity="2">2 g</button></div>
+          </div>
+          <button data-scene="assembly" aria-pressed="false"><b>04</b><span data-en="Sketch through an assembly">剖开装配，选中一个零件</span><svg><use href="#arrow"/></svg></button>
+          <div class="setup">
+            <p data-en="The active part has continuous hatching. Other cut parts use dashed lines as references.">选中零件的截面用实线标出，其他零件保留虚线参考，画草图时仍能看见装配关系。</p>
+            <div class="options"><button data-part="gearMain" aria-pressed="true" data-en="Gear">主齿轮</button><button data-part="shaftInput" data-en="Shaft">输入轴</button><button data-part="all" data-en="All">全部</button><button data-part="off" data-en="Solid">实体</button></div>
+            <label><span data-en="Spread">拆分距离</span><output for="spread">0%</output><input id="spread" type="range" min="0" max="100" value="0"></label>
+          </div>
+        </div>
+        <div class="preview">
+          <canvas id="detail" tabindex="0" aria-label="拖动或使用方向键旋转模型"></canvas>
+          <canvas id="study" tabindex="0" aria-label="拖动或使用方向键旋转模型" hidden></canvas>
+          <span class="hint"><svg><use href="#orbit"/></svg><span data-en="Drag to orbit">拖动旋转</span></span>
+          <div class="modes">
+            <button class="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+            <button class="reset" aria-label="复位"><svg><use href="#reset"/></svg></button>
           </div>
         </div>
       </div>
+      <p class="note" data-en="These interactive illustrations run in your browser. Use the desktop app for CAD modeling and simulation.">以上为网页交互示意。精确建模与仿真请使用桌面版。</p>
+      <p id="unavailable" hidden data-en="WebGL 2 is unavailable here. Watch the short film at the top of the page to see the model in motion.">此浏览器未提供 WebGL 2，可在页首观看模型短片。</p>
+    </section>
 
-      <!-- ─── All 6 Short Videos Simultaneous Bento Wall ──────────────────── -->
-      <div id="all-videos" class="video-bento-grid">
-        <article class="bento-card reveal">
-          <div class="bento-media" onclick="openMekainismLightbox('assets/videos/02-hybrid-3d-sketch.mp4', '双内核建模 · 3D 空间草图全零件主次剖面')">
-            <video src="assets/videos/02-hybrid-3d-sketch.mp4" poster="assets/videos/02-hybrid-3d-sketch-poster.jpg" loop muted playsinline preload="metadata"></video>
-            <span class="bento-zoom-pill">60 FPS · 点击放大</span>
-          </div>
-          <div class="bento-body">
-            <h3>3D 空间草图与主实线 / 次虚线剖面</h3>
-            <p>装配体草图编辑时完整保留基准面以下实体并贴图全部被切零件剖面；点选目标零件后该件剖面呈现实线，其余零件自动切换为虚线剖面，配合 Java / DSL 双向同步与 <code>xxRef</code> 参数引用。</p>
-          </div>
-        </article>
-
-        <article class="bento-card reveal">
-          <div class="bento-media" onclick="openMekainismLightbox('assets/videos/03-ai-magic-brush.mp4', 'OpenCode 智能引擎 · 3D 魔法画笔与原生视频 Token 直传')">
-            <video src="assets/videos/03-ai-magic-brush.mp4" poster="assets/videos/03-ai-magic-brush-poster.jpg" loop muted playsinline preload="metadata"></video>
-            <span class="bento-zoom-pill">60 FPS · 点击放大</span>
-          </div>
-          <div class="bento-body">
-            <h3>3D 魔法画笔、视频直传与编译自修复</h3>
-            <p>直接在三维表面或工程图涂画区域，对支持视频输入的大模型原生直传 <code>MP4/WebM</code> 视频 Token；多零件环境下插入标准件发生编译异常时，自动回滚并触发 AI 编译修复流程。</p>
-          </div>
-        </article>
-
-        <article class="bento-card reveal">
-          <div class="bento-media" onclick="openMekainismLightbox('assets/videos/04-std-parts-cnc.mp4', '3,007 项双深度标准件 JAR · 16 大类 CNC 刀具与 8 轴 DFM')">
-            <video src="assets/videos/04-std-parts-cnc.mp4" poster="assets/videos/04-std-parts-cnc-poster.jpg" loop muted playsinline preload="metadata"></video>
-            <span class="bento-zoom-pill">60 FPS · 点击放大</span>
-          </div>
-          <div class="bento-body">
-            <h3>3,007 标准件 JAR 与 1,483 把 CNC 刀具</h3>
-            <p>配备 3,007 个互不重复的矢量图标，区分 2,388 外观包络件与 619 内部机械构造件；支持大类-中类-小类与 1,017 家厂商双索引、JAR 热插拔，以及 8 轴 CNC / 3DP 可制造性与排盘分析。</p>
-          </div>
-        </article>
-
-        <article class="bento-card reveal">
-          <div class="bento-media" onclick="openMekainismLightbox('assets/videos/05-softbody-cable-pbr.mp4', '柔性体建模 · B 样条多层 7 股铜丝线缆端子与 PBR 微纹理')">
-            <video src="assets/videos/05-softbody-cable-pbr.mp4" poster="assets/videos/05-softbody-cable-pbr-poster.jpg" loop muted playsinline preload="metadata"></video>
-            <span class="bento-zoom-pill">60 FPS · 点击放大</span>
-          </div>
-          <div class="bento-body">
-            <h3>柔性线缆、分层紫铜丝端子与微纹理</h3>
-            <p>先行定义两端端子与配合关系，支持免基准规则、AI、B 样条双切向把手与 3D 方程轴线建模，精细构建 7 股绞合紫铜丝、绝缘屏蔽与护套；支持视口右键按需开启或关闭表面粗糙度微纹理。</p>
-          </div>
-        </article>
-
-        <article class="bento-card reveal">
-          <div class="bento-media" onclick="openMekainismLightbox('assets/videos/06-bearing-gravity-dynamics.mp4', '轴承纯滚动与非对称轴向承载 · 重力场柔体动力学')">
-            <video src="assets/videos/06-bearing-gravity-dynamics.mp4" poster="assets/videos/06-bearing-gravity-dynamics-poster.jpg" loop muted playsinline preload="metadata"></video>
-            <span class="bento-zoom-pill">60 FPS · 点击放大</span>
-          </div>
-          <div class="bento-body">
-            <h3>轴承专项动力学与重力场柔体仿真</h3>
-            <p>开启轴承动力学后滚子与保持架归并为单一机构并执行纯滚动与面面随动，关闭时滚子保持静止完整显示且正反向非对称轴向承力约束照常生效；动画页支持任意方向重力配置驱动线缆真实摆动。</p>
-          </div>
-        </article>
-
-        <article class="bento-card reveal">
-          <div class="bento-media" onclick="openMekainismLightbox('assets/videos/07-drawing-plugins-compute.mp4', '国标工程图 · IDEA 右侧插件系统 · 外置语言包与远程算力')">
-            <video src="assets/videos/07-drawing-plugins-compute.mp4" poster="assets/videos/07-drawing-plugins-compute-poster.jpg" loop muted playsinline preload="metadata"></video>
-            <span class="bento-zoom-pill">60 FPS · 点击放大</span>
-          </div>
-          <div class="bento-body">
-            <h3>国标工程图、IDEA 右侧插件与远程算力</h3>
-            <p>严格按国标绘制简化螺纹与剖视工程图；所有插件图标与面板统一置于右侧边栏（缓存加载与实时编译均同步刷新 BOM 统计）；内置全量外置语言包、Git 管理、SSH 节点一键重部署及空闲安全自动更新。</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Live Interactive WebGL2 3D Mechanical Sandbox ───────────────────── -->
-  <section class="section" id="sandbox">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-kicker">LIVE WEBGL2 PBR + HARDWARE STENCIL CAD ENGINE</div>
-        <h2 class="section-title" data-en="Try Mekainism's Section Hatching, Bearing Kinematics &amp; Soft Cable Live">网页实时交互三维沙盒：亲手切换实线/虚线剖面、轴承纯滚动与重力线缆</h2>
-        <p class="section-desc" data-en="Powered directly by Mekainism's Cook-Torrance GGX PBR &amp; hardware stencil-cap GLSL shaders. Drag to orbit, scroll to zoom, and toggle real engineering states on the right.">
-          下方视口采用与桌面端一致的硬件模板缓冲剖面封盖算法与 GGX 金属微纹理着色器实时渲染——按住鼠标左键拖拽旋转、滚轮缩放，并在右侧实时切换各项机械语义状态。
-        </p>
-      </div>
-
-      <div class="sandbox-card reveal">
-        <div class="sandbox-viewport-wrap">
-          <canvas id="liveSandboxCanvas"></canvas>
-          <div class="sandbox-hud-badge" id="sandboxStatusBadge">正在初始化 WebGL2 几何视口…</div>
-          <div class="sandbox-hint">🖱️ 左键拖拽 360° 旋转 · 滚轮缩放 · 右侧面板实时调节剖面 / 轴承 / 重力 / 爆炸图</div>
-        </div>
-
-        <div class="sandbox-controls">
-          <div class="ctrl-group">
-            <div class="ctrl-title"><span>观察视角聚焦</span><span style="color:var(--mint);font-size:11px">Camera Focus</span></div>
-            <div class="seg-row">
-              <button class="seg-btn active" type="button" data-sb-focus="assembly">减速器总成</button>
-              <button class="seg-btn" type="button" data-sb-focus="bearing">轴承特写</button>
-              <button class="seg-btn" type="button" data-sb-focus="cable">分层铜丝线束</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-title"><span>3D 草图剖面与选中编辑零件</span><span style="color:var(--mint);font-size:11px">实线 / 虚线</span></div>
-            <div class="seg-row">
-              <button class="seg-btn active" type="button" data-sb-part="gearMain">选主斜齿轮</button>
-              <button class="seg-btn" type="button" data-sb-part="shaftInput">选输入轴</button>
-              <button class="seg-btn" type="button" data-sb-part="all">未选(全实线)</button>
-              <button class="seg-btn" type="button" data-sb-part="off">关闭剖面</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-title"><span>轴承专项动力学与轴向承力方向</span><span style="color:var(--amber);font-size:11px">FTF / ±Fa</span></div>
-            <div class="seg-row">
-              <button class="seg-btn active" type="button" data-sb-bearing="pos">开启 (+Fa承力)</button>
-              <button class="seg-btn" type="button" data-sb-bearing="neg">开启 (-Fa弱向)</button>
-              <button class="seg-btn" type="button" data-sb-bearing="off">关闭(静止可见)</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-title"><span>动画重力场配置 (柔性线缆摆动)</span><span style="color:var(--mint);font-size:11px">m/s²</span></div>
-            <div class="seg-row">
-              <button class="seg-btn" type="button" data-sb-grav="0">0g 失重</button>
-              <button class="seg-btn active" type="button" data-sb-grav="9.81">1g 地球 (9.81)</button>
-              <button class="seg-btn" type="button" data-sb-grav="19.62">2g 过载</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-title"><span>材质表面微纹理 &amp; 装配爆炸视图</span><span id="sbExplodeVal" style="color:var(--mint)">0%</span></div>
-            <button class="seg-btn active" type="button" id="sbMicroToggle" style="width:100%;margin-bottom:10px">表面微纹理 Ra 0.8：已开启</button>
-            <input type="range" id="sbExplodeSlider" min="0" max="100" value="0" aria-label="装配爆炸距离" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Genuine Standard-Part Marquee & Interactive Terminal 3D Showcase ── -->
-  <section class="section" id="ecosystem">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-kicker">3,007 STANDARD PART JARS · TERMINAL LIBRARY · MULTIMODAL AI</div>
-        <h2 class="section-title" data-en="Pluggable Industrial Catalog, Multi-Layer Cable Terminals &amp; AI Routing">即插即用工业件生态、线束端子高清渲染库与多模型路由</h2>
-        <p class="section-desc">
-          全部图标均从源码剥离至外部矢量资源并内嵌于独立 <code>.jar</code> 包中，保证每一小类拥有显著可辨识的唯一技术图标；端子列表左侧采用 180° 标准朝向抽象符号，悬停即可检视右侧高清三维渲染图。
-        </p>
-      </div>
-
-      <!-- Marquee Row 1: Genuine I01..I15 Standard Part Category Icons -->
-      <div class="marquee-wrap reveal">
-        <div class="marquee-track">
-          <div class="part-pill"><img src="assets/icons/supplier/I01.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I01 齿轮·同步带·链传动</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I02.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I02 滚动轴承与滑动轴套</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I03.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I03 滚珠丝杠与直线导轨</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I04.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I04 联轴器·离合器·胀紧套</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I05.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I05 气动缸阀与液压柱塞元件</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I06.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I06 工业铝型材与机架结构体</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I07.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I07 精密减速器与直线模组</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I08.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I08 伺服·步进电机与电主轴</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I09.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I09 3D 视觉相机·激光雷达与传感器</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I10.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I10 工业连接器·拖链与柔性线束</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I11.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I11 国标/ISO 紧固件·销键·挡圈</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I12.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I12 弹簧·聚氨酯缓冲器与减振垫</div>
-          <!-- Duplicate for seamless loop -->
-          <div class="part-pill"><img src="assets/icons/supplier/I01.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I01 齿轮·同步带·链传动</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I02.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I02 滚动轴承与滑动轴套</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I03.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I03 滚珠丝杠与直线导轨</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I04.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I04 联轴器·离合器·胀紧套</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I05.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I05 气动缸阀与液压柱塞元件</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I06.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I06 工业铝型材与机架结构体</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I07.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I07 精密减速器与直线模组</div>
-          <div class="part-pill"><img src="assets/icons/supplier/I08.svg" style="filter:invert(0.9) hue-rotate(155deg)" alt=""/>I08 伺服·步进电机与电主轴</div>
-        </div>
-      </div>
-
-      <!-- Interactive Terminal Hover Gallery (Genuine Mekainism Terminal SVGs + 3D PNG Previews) -->
-      <div class="terminal-showcase reveal">
+    <section id="ecosystem" class="block">
+      <div class="wrap features">
         <div>
-          <div style="font-weight:700;font-size:17px;margin-bottom:6px">美观线束端子库 · 悬停检视高清三维渲染图与端口配合</div>
-          <p style="font-size:13px;color:var(--text-2);margin-bottom:16px">
-            鼠标移入或点击任意端子，右侧实时展示与桌面端线缆向导一致的三维材质渲染预览及自动配合策略：
-          </p>
-          <div class="term-grid">
-            <div class="term-item active" data-preview="assets/icons/terminal/preview/XT60_POWER_PLUG.png" data-name="XT60 大电流镀金电源插头" data-spec="黄铜镀金香蕉插针 + 耐高温尼龙护套 · 支持端口同轴防呆插合配合">
-              <img src="assets/icons/terminal/XT60_POWER_PLUG.svg" alt="XT60" />
-              <span>XT60 电源端子</span>
-            </div>
-            <div class="term-item" data-preview="assets/icons/terminal/preview/M12_OVERMOLDED_PLUG.png" data-name="M12 工业包胶防水航空插头" data-spec="IP67 金属螺纹锁紧环 + TPU 注塑包胶尾套 · 支持传感器M12螺纹同轴配合">
-              <img src="assets/icons/terminal/M12_OVERMOLDED_PLUG.svg" alt="M12" />
-              <span>M12 工业航插</span>
-            </div>
-            <div class="term-item" data-preview="assets/icons/terminal/preview/COPPER_TUBE_LUG_DT.png" data-name="DT 国标紫铜管压接接线鼻" data-spec="T2 无氧紫铜镀锡冷压端子 · 自动建立螺栓孔同轴 + 铜排端面重合配合">
-              <img src="assets/icons/terminal/COPPER_TUBE_LUG_DT.svg" alt="DT" />
-              <span>DT 紫铜管铜鼻</span>
-            </div>
-            <div class="term-item" data-preview="assets/icons/terminal/preview/SMA_COAX_PLUG.png" data-name="SMA 高频射频同轴连接器" data-spec="黄铜镀金六角螺母结构 · 适配同轴屏蔽线缆芯线与外屏蔽网双层端接">
-              <img src="assets/icons/terminal/SMA_COAX_PLUG.svg" alt="SMA" />
-              <span>SMA 同轴射频</span>
-            </div>
-            <div class="term-item" data-preview="assets/icons/terminal/preview/RING_LUG_RV.png" data-name="RV 预绝缘圆形冷压端子" data-spec="PVC 绝缘护套 + 镀锡紫铜环舌 · 适配 M3–M8 接线柱螺钉压紧配合">
-              <img src="assets/icons/terminal/RING_LUG_RV.svg" alt="RV" />
-              <span>RV 环形冷压</span>
-            </div>
-            <div class="term-item" data-preview="assets/icons/terminal/preview/FORK_SPADE_SV.png" data-name="SV 预绝缘叉形冷压端子" data-spec="免拆螺钉快插U型叉舌 · 自动对齐继电器与端子排压板平面">
-              <img src="assets/icons/terminal/FORK_SPADE_SV.svg" alt="SV" />
-              <span>SV 叉形端子</span>
-            </div>
-            <div class="term-item" data-preview="assets/icons/terminal/preview/JST_CRIMP_HOUSING.png" data-name="JST 多芯精密胶壳连接器" data-spec="2.0 / 2.54 mm 间距锁扣胶壳 · 支持 PCB 板端针座自动对插配合">
-              <img src="assets/icons/terminal/JST_CRIMP_HOUSING.svg" alt="JST" />
-              <span>JST 锁扣胶壳</span>
-            </div>
-            <div class="term-item" data-preview="assets/icons/terminal/preview/CORD_END_FERRULE_VE.png" data-name="VE 管型预绝缘冷压端头" data-spec="多股软铜丝束紧镀锡铜管 · 适配 PLC 与欧式弹簧端子台直插配合">
-              <img src="assets/icons/terminal/CORD_END_FERRULE_VE.svg" alt="VE" />
-              <span>VE 管型针端</span>
-            </div>
-          </div>
+          <div class="kicker">MEKAINISM DESKTOP</div>
+          <h2 data-en="From a mark on a model to a part you can make.">从圈出一个孔，<br>到加工一个零件。</h2>
+          <a class="inline" href="#download"><span data-en="Try the desktop app">试用桌面版</span><svg><use href="#arrow"/></svg></a>
         </div>
-
-        <div class="term-preview-box">
-          <img id="termPreviewImg" src="assets/icons/terminal/preview/XT60_POWER_PLUG.png" alt="端子三维渲染预览" />
-          <div id="termPreviewName" style="font-weight:700;font-size:15.5px;margin-top:12px;color:var(--mint)">
-            XT60 大电流镀金电源插头
-          </div>
-          <p id="termPreviewSpec" style="font-size:12.5px;color:var(--text-1);margin-top:6px;line-height:1.55">
-            黄铜镀金香蕉插针 + 耐高温尼龙护套 · 支持端口同轴防呆插合配合
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Hybrid Java / 3dm.dsl / IDEA Right-Rail Plugin SDK Switcher ─────── -->
-  <section class="section" id="developer">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-kicker">HYBRID PARAMETRIC CODE · DECLARATIVE DSL · IDEA-STYLE PLUGIN SDK</div>
-        <h2 class="section-title" data-en="Code, Declarative DSL &amp; Extensible Right-Rail Plugin Architecture">源码、声明式 DSL 与 IDEA 风格右侧插件扩展架构</h2>
-        <p class="section-desc">
-          无论是通过 AI 代理维护强类型 Java 参数化工程、手改 3D 视口联动生成 <code>model.3dm.dsl</code>，还是使用一键生成的 Gradle 脚手架开发自有插件 JAR，所有扩展均天然打通。
-        </p>
-      </div>
-
-      <div class="code-showcase reveal">
-        <div class="code-tabs">
-          <button class="code-tab active" type="button" data-tab="java">1. Java 参数化与柔性线缆建模</button>
-          <button class="code-tab" type="button" data-tab="dsl">2. model.3dm.dsl 双向同步与 xxRef</button>
-          <button class="code-tab" type="button" data-tab="plugin">3. IDEA 风格右侧插件 SDK (用户可扩展)</button>
-        </div>
-
-        <div class="code-pane active" data-pane="java">
-<pre class="code-pre"><code>public final class HelicalGearboxProject {
-    public static CadDocument build() {
-        var doc = new CadDocument("helical_gearbox_v320");
-
-        // 1. 精确 OCCT B-Rep 斜齿轮与阶梯轴建模 + 工程材料绑定
-        var midShaft = StandardParts.steppedShaft(doc, "mid_shaft", 20.0, 24.0, 56.0)
-                .setMaterialId("40Cr_quenched");
-        var mainGear = StandardParts.helicalGear(doc, "main_gear", 28, 2.2, 18.0, 15.0)
-                .setMaterialId("20CrMnTi");
-
-        // 2. 插入内置多体滚动轴承（支持纯滚动 FTF/BSF 与单向/非对称轴向承载动力学）
-        var bearing = StandardParts.deepGrooveBallBearing(doc, "bearing_6204", "6204");
-        doc.mateCoaxial(midShaft, mainGear).mateCoaxial(midShaft, bearing);
-
-        // 3. 分层 7 股紫铜丝柔性线缆 + 两端 XT60 / DT 端子与端口配合
-        CableHarnessBuilder.create(doc, "motor_power_cable")
-                .terminals(TerminalKind.XT60_POWER_PLUG, TerminalKind.COPPER_TUBE_LUG_DT)
-                .bsplineWithTangentHandles(List.of(pt(-54, 18, 26), pt(56, 16, 24)))
-                .layeredCopperStrands(7, 0.65, "oxygen_free_copper", "tpe_elastomer")
-                .build();
-        return doc;
-    }
+        <div class="list">
+          <details open>
+            <summary><span data-en="Show AI exactly where to edit">用魔法画笔告诉 AI 改哪里</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Circle a bore in the viewport or Ctrl-select several faces. Send the selection with a request, a STEP file, a drawing or a reference video to your configured AI model.">直接在模型上圈出轴孔，或用 Ctrl 多选几个面，告诉 AI「把这里的孔径改成 20 mm」。还可以附上 STEP、图纸或动作视频，交给你配置的模型参考。</p>
+          </details>
+          <details>
+            <summary><span data-en="Edit a shaft and update its mating bore">轴径改了，让配合孔跟着变</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Reference a shaft diameter from another part. Adjust it in a sketch, Java or the modeling DSL and rebuild the linked geometry.">在孔径参数里引用另一个零件的轴径。用三维草图、Java 源码或建模 DSL 改动尺寸，重建时关联零件会一起更新。</p>
+          </details>
+          <details>
+            <summary><span data-en="Browse parts down to the terminal">从标准件选型到线束端接</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Browse 3,007 parts, including 619 with internal structure. Try the terminal previews below.">3,007 项标准件里，有 619 项包含内部构造。布线时可以选端子、调路径，细化到七股绞合铜丝。点选下方型号预览端子。</p>
+            <div class="terminals">
+              <img id="terminal" loading="lazy" src="assets/icons/terminal/preview/XT60_POWER_PLUG.png" alt="XT60">
+              <div class="options">
+                <button data-terminal="XT60_POWER_PLUG" aria-pressed="true">XT60</button>
+                <button data-terminal="M12_OVERMOLDED_PLUG">M12</button>
+                <button data-terminal="SMA_COAX_PLUG">SMA</button>
+                <button data-terminal="COPPER_TUBE_LUG_DT">DT</button>
+                <button data-terminal="RING_LUG_RV">RV</button>
+                <button data-terminal="FORK_SPADE_SV">SV</button>
+                <button data-terminal="JST_CRIMP_HOUSING">JST</button>
+                <button data-terminal="CORD_END_FERRULE_VE">VE</button>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary><span data-en="Check machining and export drawings">检查可制造性，交付图纸和模型</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Choose from 16 categories of CNC tools, check machinability or prepare a 3D print. Generate section drawings and export STEP AP242, AP214 or AP203 for your supplier.">从 16 类 CNC 刀具中选刀，做可制造性检查，或为 3D 打印排盘。生成带剖视和公差标注的工程图，按供应商要求导出 STEP AP242、AP214 或 AP203。</p>
+          </details>
+          <details id="developer">
+            <summary><span data-en="Developer tools and plug-in SDK">开发者工具与插件 SDK</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Generate a Java plug-in template inside Mekainism. Listen for successful rebuilds, register a panel and install the plug-in as a JAR.">在桌面端生成 Java 插件模板，监听模型重建事件，注册自己的侧栏面板。打成 JAR 后即可安装。下面的回调会记录当前工作台版本。</p>
+            <pre><code>public void onActivate(PluginContext ctx) {
+    ctx.addModelBuildListener((project, doc) -&gt;
+        ctx.log("Rebuilt in " + ctx.hostVersion()));
 }</code></pre>
-          <div class="code-explain">
-            <h3 style="font-size:17px">强类型参数化建模与 AI 稳健注入</h3>
-            <p style="font-size:13.5px;color:var(--text-2)">
-              支持任意自定义局部变量名、辅助子方法与直接表达式返回；在已有复杂零件环境中插入标准件或厂商供应件时，语法感知注入器自动完成唯一命名去重，并在编译报错时自动回滚与排入 AI 编译自修复队列。
-            </p>
-          </div>
-        </div>
-
-        <div class="code-pane" data-pane="dsl">
-<pre class="code-pre"><code># model.3dm.dsl — 视口交互向导与 Java 源码双向实时联动
-document "helical_gearbox_v320" {
-  param module_m = 2.2
-  param shaft_d  = 20.0
-  param gear_bore_d = ref(mid_shaft.journal_diameter)   # 跨零件 xxRef 联动引用
-
-  body main_gear [material="20CrMnTi", ra_um=0.8] {
-    sketch on plane("STD_FRONT_XZ") {
-      circle(center=[0, 0], d=gear_bore_d)
-      keyway_slot(width=6.0, depth=3.5)
-    }
-    helical_gear_extrude(teeth=28, module=module_m, width=18.0, helix_deg=15.0)
-  }
-
-  soft_cable motor_power_cable [compliance="FLEXIBLE_CABLE", strands=7] {
-    start_terminal XT60_POWER_PLUG -> mate port_coaxial(psu_port)
-    end_terminal   COPPER_TUBE_LUG_DT -> mate bolt_face(busbar_m6)
-    axis bspline(handles="dual_curvature")
-  }
-
-  motion_study "drivetrain_run" {
-    gravity dir=[0, 0, -1] g=9.81 soft_deformation=true
-    bearing_dynamics enabled=true axial_mode="ASYMMETRIC_DIRECTIONAL"
-  }
-}</code></pre>
-          <div class="code-explain">
-            <h3 style="font-size:17px">声明式 DSL 与参数引用联动</h3>
-            <p style="font-size:13.5px;color:var(--text-2)">
-              参数引用（<code>xxRef</code>）直接内聚在左侧装配列表的配合关系下方，修改任一引用源尺寸即可跨零件联动刷新全部关联孔径、槽宽与装配位置。
-            </p>
-          </div>
-        </div>
-
-        <div class="code-pane" data-pane="plugin">
-<pre class="code-pre"><code>package org.acme.cad.gearbox;
-
-import org.ltseed.workbench.plugin.api.*;
-import javax.swing.*;
-
-public final class GearboxInspectorPlugin implements MekainismPlugin {
-    @Override
-    public void onActivate(PluginContext ctx) {
-        // 1. 统一挂载至工作台右侧 IDEA 风格插件边栏与右侧停靠面板
-        ctx.registerToolWindow(new PluginToolWindow(
-                "acme.gearbox.inspector",
-                "齿面接触应力校核",
-                "实时统计当前装配体齿轮接触安全系数",
-                null,
-                PluginToolWindow.Anchor.RIGHT_RAIL,
-                this::createInspectorPanel
-        ));
-
-        // 2. 无论是缓存直接加载还是重新编译完成，均实时接收装配文档快照
-        ctx.addModelBuildListener((project, doc) -> refreshMetrics(doc));
-    }
-}</code></pre>
-          <div class="code-explain">
-            <h3 style="font-size:17px">IDEA 风格右侧插件系统与外置语言包</h3>
-            <p style="font-size:13.5px;color:var(--text-2)">
-              通过顶部菜单「插件 → 生成插件开发模板工程…」即可一键导出完整 Gradle 插件工程。打包后的 <code>.jar</code> 支持从磁盘热安装、启停、卸载，还可随插件附带自定义多语言包（如 <code>fr-FR</code> / <code>de-DE</code>）。
-            </p>
-          </div>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ─── Official v3.2.1 Download & Release Section ──────────────────────── -->
-  <section class="section" id="download">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-kicker">DOWNLOAD MEKAINISM V3.2.1 · WINDOWS 10 / 11 X64</div>
-        <h2 class="section-title" data-en="Self-Contained Desktop Distribution — Public Beta Free License">开箱即用的自包含桌面发行包 · 公测期间全功能免费</h2>
-        <p class="section-desc">
-          内置 JDK 17、48 项原生 OpenCASCADE 几何动态库与 OpenCode 智能引擎，无需在系统中配置任何开发环境；支持自动检测旧版残留覆盖升级，以及在无后台与委托任务时空闲自动更新。
-        </p>
+    <section id="download" class="wrap block">
+      <div class="kicker">PUBLIC BETA &nbsp; / &nbsp; v3.2.1</div>
+      <h2 data-en="What will you build first?">你的第一件作品，会是什么？</h2>
+      <p data-en="Windows 10 / 11 x64 · Java included · 16 GB of RAM and OpenGL 3.3+ recommended">Windows 10 / 11 x64 · 无需另装 Java · 建议 16 GB 内存、支持 OpenGL 3.3 及以上的显卡</p>
+      <div class="cta">
+        <a class="button primary" href="https://github.com/LtSeed/Mekainism/releases/download/v3.2.1/Mekainism-3.2.1-win-x64-Setup.exe"><svg><use href="#win"/></svg><span data-en="Windows installer">下载安装包</span><small>.exe</small></a>
+        <a class="button" href="https://github.com/LtSeed/Mekainism/releases/download/v3.2.1/Mekainism-3.2.1-win-x64-Portable.zip"><svg><use href="#download-icon"/></svg><span data-en="Portable edition">免安装便携版</span><small>.zip</small></a>
       </div>
-
-      <div class="download-grid reveal">
-        <div class="dl-card featured">
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <span class="ver-pill">推荐 · Windows 安装向导</span>
-            <span style="color:var(--text-2);font-size:12.5px">v3.2.1 · x64 · 467 MB</span>
-          </div>
-          <h3 style="font-size:21px">Mekainism-3.2.1-win-x64-Setup.exe</h3>
-          <p style="font-size:13.5px;color:var(--text-1)">
-            支持完整安装、精简安装或按需勾选内置 <strong>3,007 项工业标准件库</strong>与 <strong>16 大类 CNC 刀具库</strong>；自动检测已安装旧版并安全清理旧 <code>lib/</code>、<code>native/</code> 残留，完整保留用户工程、AI 配置与自定义插件。
-          </p>
-          <div class="sha-box">
-            <code>SHA256: 998d577af820b0d7b8e3df33e00f22c4c1132112789e161576a8ee544ba4a9e9</code>
-            <button class="btn btn-ghost btn-sm" type="button" data-copy-sha="998d577af820b0d7b8e3df33e00f22c4c1132112789e161576a8ee544ba4a9e9">复制校验值</button>
-          </div>
-          <div style="display:flex;gap:12px;margin-top:auto;padding-top:6px">
-            <a class="btn btn-primary" style="flex:1" href="https://github.com/LtSeed/Mekainism/releases/download/v3.2.1/Mekainism-3.2.1-win-x64-Setup.exe">下载 Setup.exe 安装包</a>
-            <a class="btn btn-ghost" href="https://github.com/LtSeed/Mekainism/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
-          </div>
-        </div>
-
-        <div class="dl-card">
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <span class="ver-pill" style="background:rgba(56,189,248,0.14);color:#7dd3fc;border-color:rgba(56,189,248,0.35)">免安装便携版</span>
-            <span style="color:var(--text-2);font-size:12.5px">v3.2.1 · x64 · 446 MB</span>
-          </div>
-          <h3 style="font-size:21px">Mekainism-3.2.1-win-x64-Portable.zip</h3>
-          <p style="font-size:13.5px;color:var(--text-1)">
-            解压至任意目录即可直接运行原生启动器 <code>Mekainism.exe</code>，无需管理员权限；支持随时将第三方标准件、刀具或插件 <code>.jar</code> 放入用户目录 <code>~/.3dm4j-studio/</code> 即插即用。
-          </p>
-          <div class="sha-box">
-            <code>SHA256: 5b38f03d9234ef2cc75e876842b883299e9af9b40b4180e61dd6e1bdd8a3b876</code>
-            <button class="btn btn-ghost btn-sm" type="button" data-copy-sha="5b38f03d9234ef2cc75e876842b883299e9af9b40b4180e61dd6e1bdd8a3b876">复制校验值</button>
-          </div>
-          <div style="display:flex;gap:12px;margin-top:auto;padding-top:6px">
-            <a class="btn btn-ghost" style="flex:1;border-color:var(--border-hi)" href="https://github.com/LtSeed/Mekainism/releases/download/v3.2.1/Mekainism-3.2.1-win-x64-Portable.zip">下载 Portable.zip 便携包</a>
-            <a class="btn btn-ghost" href="https://github.com/LtSeed/Mekainism/issues/new/choose" target="_blank" rel="noopener">问题反馈 / 申请标准件</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Fullscreen Cinema Video Lightbox ────────────────────────────────── -->
-  <div class="lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-label="全屏功能短片播放器">
-    <div class="lightbox-box">
-      <div class="lightbox-hdr">
-        <strong id="lightboxTitle" style="font-size:14.5px;color:var(--mint)">Mekainism 功能短片预览</strong>
-        <button class="btn btn-ghost btn-sm" type="button" id="lightboxClose">✕ 关闭 (Esc)</button>
-      </div>
-      <video id="lightboxVideo" controls autoplay loop muted playsinline></video>
-    </div>
-  </div>
-
-  <!-- ─── Footer ──────────────────────────────────────────────────────────── -->
+      <details class="hashes">
+        <summary><span data-en="Verify downloads with SHA-256">查看 SHA-256 校验值</span><svg><use href="#plus"/></svg></summary>
+        <p>Setup.exe <code>998d577af820b0d7b8e3df33e00f22c4c1132112789e161576a8ee544ba4a9e9</code><button data-en="Copy">复制</button></p>
+        <p>Portable.zip <code>5b38f03d9234ef2cc75e876842b883299e9af9b40b4180e61dd6e1bdd8a3b876</code><button data-en="Copy">复制</button></p>
+      </details>
+      <p class="note" data-en="All features are free during public beta. The beta license ends when the stable version is released.">公开测试期间全功能免费。正式版发布后，公测版许可终止。</p>
+    </section>
+  </main>
   <footer>
-    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
-      <div style="display:flex;align-items:center;gap:10px">
-        <img src="assets/icons/mekainism.svg" alt="Mekainism" style="width:24px;height:24px;border-radius:6px" />
-        <span><strong>Mekainism Studio v3.2.1</strong> · OpenCASCADE 8.0.2 &amp; Manifold 4.1.0 Dual-Kernel Parametric CAD</span>
-      </div>
-      <div>
-        公测许可说明：公测阶段全功能免费开放；正式版发布后，软件内「检查更新」将自动提示公测结束并引导升级。
-      </div>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/icons/mark.svg" alt="">Mekainism</a>
+      <a href="https://github.com/LtSeed/Mekainism/releases/latest"><span data-en="Releases">版本记录</span><svg><use href="#external"/></svg></a>
+      <a href="https://github.com/LtSeed/Mekainism/issues/new/choose"><span data-en="Feedback">问题反馈</span><svg><use href="#external"/></svg></a>
+      <a href="https://github.com/LtSeed/Mekainism">GitHub<svg><use href="#external"/></svg></a>
     </div>
   </footer>
-
-  <script src="js/cad_webgl_engine.js"></script>
-  <script src="app.js"></script>
+  <dialog aria-labelledby="film-title">
+    <div><strong id="film-title" data-en="Mekainism  /  Drivetrain study · Concept film">Mekainism &nbsp; / &nbsp; 传动组件 · 概念短片</strong><button aria-label="关闭" autofocus><svg><use href="#plus"/></svg></button></div>
+    <video controls playsinline preload="none" src="assets/videos/drive.mp4"></video>
+  </dialog>
 </body>
 </html>

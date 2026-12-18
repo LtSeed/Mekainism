@@ -2,7 +2,7 @@
 
 > **AI 驱动的下一代参数化三维机械 CAD、标准件与多物理场仿真工作台**  
 > 基于 **OpenCASCADE (OCCT 8.0.2)** 精确 B-Rep 与 **Manifold 4.1.0** 快速水密网格双几何内核 · 开箱即用（内置 JDK 17 + 48 项原生 OCCT 库 + OpenCode 智能引擎）  
-> **官方交互主页（60 FPS 功能短片 + 网页实时 3D 沙盒）**：https://ltseed.github.io/Mekainism/
+> [**打开官方交互主页**](https://ltseed.github.io/Mekainism/) · 拆装传动组件、调整齿轮参数、观察轴承与线束运动，或观看 18 秒概念短片。
 
 [![Latest Release](https://img.shields.io/github/v/release/LtSeed/Mekainism?style=flat-square&color=0ea5e9)](https://github.com/LtSeed/Mekainism/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-2563eb?style=flat-square)](#下载与安装)
