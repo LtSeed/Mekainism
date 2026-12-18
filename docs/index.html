@@ -29,6 +29,9 @@
     <symbol id="tools" viewBox="0 0 24 24"><path d="M8 2h8v6l2 2v3H6v-3l2-2zm2 11v9h4v-9m-4 5 4-3m-4 6 4-3M8 8h8"/></symbol>
     <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v5h5m-8 4-3 3 3 3m2 0 3-3-3-3"/></symbol>
     <symbol id="chip" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 19v3m6-3v3"/></symbol>
+    <symbol id="git-branch" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M8.5 18c5 0 9.5-2.5 9.5-7.5"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11 16.5 7m-9 6 9 4"/></symbol>
+    <symbol id="cluster" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M6.5 10l4 4m7-4-4 4"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
   </svg>
 
@@ -37,8 +40,9 @@
       <a class="brand" href="#top"><img src="assets/icons/mark.svg" alt=""><span>Mek<em>ai</em>nism</span></a>
       <nav id="links" aria-label="导航">
         <a href="#top" data-en="Overview">产品概览</a>
+        <a href="#advantages" data-en="Architecture">核心优势</a>
         <a href="#sandbox" data-en="Demos">交互演示</a>
-        <a href="#ecosystem" data-en="Features">核心功能</a>
+        <a href="#ecosystem" data-en="Workflow">工作流细节</a>
         <a href="#developer" data-en="Plugins">插件扩展</a>
       </nav>
       <div class="actions">
@@ -54,20 +58,20 @@
       <div class="wrap intro">
         <div class="pitch">
           <a class="release" href="https://github.com/LtSeed/Mekainism/releases/tag/v3.2.1">
-            <i></i><b data-en="3D Model Harness">三维模型 Harness</b><span data-en="v3.2.1 Public Beta">v3.2.1 公开测试版</span><svg><use href="#arrow"/></svg>
+            <i></i><b>OCCT + Manifold</b><span data-en="v3.2.1 Public Beta">v3.2.1 公开测试版</span><svg><use href="#arrow"/></svg>
           </a>
-          <h1><span data-en="One spec brief">一条设计需求</span><br><em data-en="261 CAD parts">生成 261 个零件</em></h1>
-          <p data-en="This 40:1 two-stage helical gearbox, complete with gear pairs, shafts, housing, bearings, and dipstick, was built in a single run with no manual edits.">这台 40:1 二级斜齿减速机包含齿轮副、轴系、箱体、轴承与油尺，<br>单次运行直接输出，未做手工修模。</p>
-          <div class="build-info">
-            <span>GPT-6.2 Sol · xhigh</span>
-            <span><span data-en="Run cost">单次成本</span> <b>$1.50</b></span>
-            <button id="read-prompt" aria-haspopup="dialog"><span data-en="View prompt">查看提示词</span><svg><use href="#external"/></svg></button>
+          <h1><span data-en="3D Model Harness">新时代机械工程师的</span><br><em data-en="for Mechanical CAD">三维模型 Harness</em></h1>
+          <p data-en="Constrain frontier AI models within dual geometry kernels, bidirectional Java/DSL code, and 3,007 standard parts. Build editable B-Rep assemblies you can dimension in the 3D viewport, track in Git, simulate, and manufacture.">将前沿大模型接入精确双几何内核、Java / DSL / 三维草图双向建模与 3,007 项标准件底座。产出的不是黑盒死网格，而是特征可改、运动可算、可 Git 版本回放并直出工程图的参数化机械装配。</p>
+          <div class="hero-points">
+            <span data-en="3D Viewport ⇄ Code ⇄ Git">视口 ⇄ 代码 ⇄ Git 同步</span>
+            <span data-en="Multi-model routed AI">多模型分级思考路由</span>
+            <span data-en="Design → Sim → DFM">设计 → 仿真 → 制造闭环</span>
           </div>
           <div class="cta">
             <a class="button primary" href="#download"><svg><use href="#win"/></svg><span data-en="Download">免费下载</span></a>
-            <button class="button" id="watch"><svg><use href="#play"/></svg><span data-en="Watch demo">演示视频</span><small>00:22</small></button>
+            <button class="button" id="watch"><svg><use href="#play"/></svg><span data-en="261-part demo">整机实测视频</span><small>00:22</small></button>
           </div>
-          <p class="platform">Windows 10 / 11 x64 <span>·</span> <span data-en="Full features free in public beta">公测期间全功能免费</span></p>
+          <p class="platform">Windows 10 / 11 x64 <span>·</span> <span data-en="Bundled JDK 17 &amp; native kernels · Free in public beta">内置 JDK 17 与几何内核 · 公测全功能免费</span></p>
         </div>
 
         <div class="showcase">
@@ -84,22 +88,72 @@
             </div>
             <a class="inspect" href="#reducer"><span data-en="Section view">剖面视图</span><svg><use href="#arrow"/></svg></a>
           </div>
+          <div class="build-info">
+            <span data-en="Sample: 40:1 reducer · 261 parts unedited">实测样本：40:1 减速机 · 261 件未修模直出</span>
+            <span>GPT-6.2 Sol · <b>$1.50</b></span>
+            <button id="read-prompt" aria-haspopup="dialog"><span data-en="View prompt">查看提示词</span><svg><use href="#external"/></svg></button>
+          </div>
         </div>
       </div>
     </section>
 
     <div class="stats">
       <div class="wrap metrics">
-        <div><svg><use href="#cube"/></svg><strong>3,007</strong><span data-en="Standard parts">工业标准件</span></div>
-        <div><svg><use href="#tools"/></svg><strong>1,483</strong><span data-en="CNC tools">CNC 刀具</span></div>
-        <div><svg><use href="#file"/></svg><strong>21</strong><span data-en="3D CAD formats">三维工程格式</span></div>
-        <div><svg><use href="#chip"/></svg><strong data-en="Dual kernel">双几何内核</strong><span>OCCT + Manifold</span></div>
+        <div><svg><use href="#chip"/></svg><strong data-en="Dual kernel">双几何内核</strong><span data-en="OCCT 8.0 B-Rep + Manifold">OCCT 8.0 + Manifold 4.1</span></div>
+        <div><svg><use href="#file"/></svg><strong data-en="Tri-modal">三模态同步</strong><span data-en="3D Sketch ⇄ Java ⇄ DSL">3D 草图 ⇄ Java ⇄ DSL</span></div>
+        <div><svg><use href="#cube"/></svg><strong>3,007</strong><span data-en="Standard parts · 1,017 vendors">工业标准件 · 1,017 家厂商</span></div>
+        <div><svg><use href="#tools"/></svg><strong>1,483</strong><span data-en="CNC tools &amp; 21 CAD formats">CNC 刀具与 21 种三维格式</span></div>
       </div>
     </div>
 
+    <section class="wrap block" id="advantages">
+      <div class="kicker">CORE ARCHITECTURE</div>
+      <h2 data-en="Not black-box mesh generation, but a full-lifecycle parametric CAD workbench">不是抽卡生成死网格，<br>而是全流程参数化机械工作台</h2>
+      <p class="section-lead" data-en="Traditional CAD relies on tedious manual feature stacking, while generic text-to-3D tools output triangle meshes with no tolerances, mates, or editability. Mekainism wraps frontier AI models in deterministic geometry kernels, engineering libraries, and manufacturing rules.">传统 CAD 依赖繁琐的纯手工堆叠特征，而通用 AI 三维工具只能输出无法改公差、无法做配合的三角面片。Mekainism 用确定性的几何内核与工程规范承载大模型输出，把 AI 辅助建模真正纳入正规机械研发流程。</p>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-head"><span>01 / HYBRID CAD</span><svg><use href="#git-branch"/></svg></div>
+          <h3 data-en="3D Viewport ⇄ Java ⇄ DSL Bidirectional Sync">三维视口 ⇄ 代码 ⇄ DSL 双向同步</h3>
+          <p data-en="Sketch constrained profiles directly on 3D part faces with live primary/secondary assembly sections. Visual edits write back to Java or .3dm.dsl source and rebuild incrementally; right-click any face or edge to jump to its defining code. Built-in background refactoring prevents code rot, with native Git branching and 3D commit replay.">在三维工件表面直接绘制约束草图（自动渲染实线主剖面与虚线邻件剖面），交互修改即时回写 Java 或 .3dm.dsl 源码并增量重建；视口右键任意图素可反向跳转代码行。内置后台代码重构队列防止源码腐化，原生支持 Git 分支管理与历史提交三维回放。</p>
+          <div class="tags"><span data-en="3D spatial sketch">3D 空间草图</span><span data-en="Topology-to-code jump">图素跳源码</span><span data-en="Git 3D replay">Git 模型回放</span></div>
+        </article>
+        <article class="pillar">
+          <div class="pillar-head"><span>02 / AI HARNESS</span><svg><use href="#route"/></svg></div>
+          <h3 data-en="Multi-Model Routing &amp; 3D Topological Selection">多模型分级路由与 3D 图素指代</h3>
+          <p data-en="Never locked to one vendor. Route quick dimension edits, full-assembly reasoning, background code cleanup, and compile-error auto-repair to different models and thinking depths. Brush-select bores, Ctrl-pick faces across parts, or attach STEP files, PDF drawings, and motion videos as structured context.">不绑定单一模型供应商。内置任务级多模型思考路由，可将局部改尺寸、整机推理、后台代码净化与编译异常自修复分别指派给合适的模型与思考深度；支持视口画笔圈选、跨件多选面边，并直传 STEP 逆向转译、PDF 工程图与参考视频。</p>
+          <div class="tags"><span data-en="Task-level LLM routing">任务级模型路由</span><span data-en="Viewport face selection">视口图素指代</span><span data-en="Rollback &amp; auto-repair">编译回滚自修复</span></div>
+        </article>
+        <article class="pillar">
+          <div class="pillar-head"><span>03 / GEOMETRY &amp; PARTS</span><svg><use href="#wire"/></svg></div>
+          <h3 data-en="Dual Geometry Kernels &amp; 3,007 Standard Parts">双几何内核与 3,007 项标准件底座</h3>
+          <p data-en="Combines OpenCASCADE 8.0.2 exact B-Rep topology with Manifold 4.1.0 watertight booleans and multi-tier mesh/VBO caching. Ships with 3,007 parametric standard parts across 1,017 vendors (619 modeled with full internal mechanics) plus rigid and flexible assembly mates—so AI builds with real off-the-shelf hardware.">融合 OpenCASCADE 8.0.2 精确 B-Rep 拓扑与 Manifold 4.1.0 高速水密布尔内核，配合多级拓扑与 GPU 缓存实现秒级增量重建。内置 15 大类、1,017 家规范厂商共 3,007 项即插即用标准件（含 619 项完整内部构造件）及刚柔混合配合，无需大模型凭空捏造标准件尺寸。</p>
+          <div class="tags"><span>OCCT + Manifold</span><span data-en="619 internal-mesh parts">619 项内构件</span><span data-en="Rigid &amp; soft mates">刚柔混合配合</span></div>
+        </article>
+        <article class="pillar">
+          <div class="pillar-head"><span>04 / KINEMATICS &amp; SIM</span><svg><use href="#orbit"/></svg></div>
+          <h3 data-en="Kinematics, Line Automation &amp; Multi-Physics">机构传动、产线节拍与多物理场仿真</h3>
+          <p data-en="Drag parts interactively in the viewport to test degrees of freedom, solve gear trains and closed-loop linkages, or orchestrate event-driven production lines with multi-track timelines. Run statics, Chrono multibody dynamics, thermal/fluid checks, animated collision sampling, and parameter optimization.">支持视口抓手直接拖拽试动装配、齿轮系与闭环连杆传动推导，以及事件触发的工业产线多轨节拍编排（分度、检测分拣、运动曲线采样引用）；集成静力学、多体动力学（Chrono）、热/流分析、动画全程干涉碰撞检测与参数寻优。</p>
+          <div class="tags"><span data-en="Gear &amp; linkage solver">传动与产线节拍</span><span data-en="Collision sampling">全程干涉检测</span><span>Chrono / FEM</span></div>
+        </article>
+        <article class="pillar">
+          <div class="pillar-head"><span>05 / DISTRIBUTED COMPUTE</span><svg><use href="#cluster"/></svg></div>
+          <h3 data-en="SSH Compute Cluster &amp; 60fps Gantt Queue">SSH 分布式算力与甘特图任务调度</h3>
+          <p data-en="Offload heavy assembly meshing, physics solvers, collision sweeps, and design optimization to isolated snapshot queues. Connect LAN workstations or remote Linux/Windows servers over SSH (with jump-host support) for one-click worker deployment and real-time Gantt scheduling.">将重型装配网格重建、物理场求解、碰撞扫掠与参数寻优放入快照隔离队列；支持通过 SSH（含跳板机）接入局域网工作站或远端服务器节点，自动部署运行环境并按依赖排期分发计算，60fps 甘特图实时追踪各节点执行进度。</p>
+          <div class="tags"><span data-en="SSH worker deployment">SSH 远端节点部署</span><span data-en="Gantt task queue">甘特图排期</span><span data-en="Snapshot isolation">快照隔离计算</span></div>
+        </article>
+        <article class="pillar">
+          <div class="pillar-head"><span>06 / MANUFACTURING &amp; SDK</span><svg><use href="#tools"/></svg></div>
+          <h3 data-en="CNC DFM, GB Engineering Drawings &amp; Plugin SDK">DFM 制造检查、国标工程图与插件生态</h3>
+          <p data-en="Check machinability against 1,483 CNC tools across 16 categories or pack 3D print beds. Generate GB section drawings with tolerances and surface roughness, export 21 open 3D formats (distinguishing STEP AP242/214/203) or IP-safe obfuscated geometry JARs, and extend the IDE with hot-loaded Java plugins.">内置 16 大类共 1,483 把 CNC 刀具参数进行可制造性检查（DFM）与 3D 打印排盘；自动生成带剖视、粗糙度与公差标注的国标工程图，双向支持 21 种三维格式（原生区分 STEP AP242/214/203）及保护源码知识产权的混淆几何 JAR，支持外部 .jar 插件热加载扩展。</p>
+          <div class="tags"><span data-en="STEP AP242/214/203">STEP 分版本导出</span><span data-en="GB drawings">国标公差工程图</span><span data-en="Obfuscated JAR &amp; SDK">混淆 JAR 与 SDK</span></div>
+        </article>
+      </div>
+    </section>
+
     <section class="wrap block" id="sandbox">
-      <div class="kicker">INTERACTIVE DEMOS</div>
-      <h2 data-en="Parametric rebuild, kinematics, and section views">参数重建、运动学与装配剖视</h2>
+      <div class="kicker">INTERACTIVE VERIFICATION</div>
+      <h2 data-en="Inspect parametric rebuild, kinematic constraints, and full-assembly sections">在线体验参数重建、运动约束与整机剖面</h2>
+      <p class="section-lead" data-en="Verify how Mekainism handles live feature regeneration, slip-free rolling kinematics, flexible cable sag, and multi-shaft standard-part assemblies right in your browser.">在浏览器中直接测试上述架构的四个基础物理与几何维度：参数化特征实时重建、无滑移轴承运动学约束、重力场刚柔耦合悬垂，以及 261 件整机装配体的三轴剖面结构。</p>
       <div class="lab">
         <div class="experiments">
           <button data-scene="gear" aria-pressed="true"><b>01</b><span data-en="Parametric gear &amp; hub holes">齿轮齿数与减重孔阵列</span><svg><use href="#arrow"/></svg></button>
@@ -180,8 +234,8 @@
     <section id="ecosystem" class="block">
       <div class="wrap features">
         <div>
-          <div class="kicker">MEKAINISM DESKTOP</div>
-          <h2 data-en="The 3D model harness for next-gen mechanical engineers">新时代机械工程师的<br>三维模型 Harness</h2>
+          <div class="kicker">WORKFLOW DEEP DIVE</div>
+          <h2 data-en="Built for the daily details of mechanical engineering">深入日常研发的<br>具体工作流细节</h2>
           <a class="inline" href="#download"><span data-en="Download desktop beta">下载桌面公测版</span><svg><use href="#arrow"/></svg></a>
         </div>
         <div class="list">
