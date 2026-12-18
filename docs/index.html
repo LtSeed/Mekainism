@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mekainism — AI 参数化机械 CAD</title>
-  <meta name="description" content="在 Mekainism 里圈选零件，让 AI 协助建模，用草图和代码精调参数。在线拆装传动组件，试试齿轮改孔和轴承运动。Windows x64 公开测试版。">
+  <meta name="description" content="一句话生成 261 个零件。看 Mekainism 的 40∶1 二级斜齿减速机开盖运转，查看建模原话，拖动剖面研究两级传动。下载 Windows x64 公开测试版。">
   <link rel="icon" href="assets/icons/mark.svg">
   <link rel="stylesheet" href="styles.css">
   <script defer src="js/drive.js"></script>
@@ -56,46 +56,33 @@
           <a class="release" href="https://github.com/LtSeed/Mekainism/releases/tag/v3.2.1">
             <i></i><b data-en="AI Mechanical CAD">AI 机械 CAD</b><span data-en="v3.2.1 Public beta">v3.2.1 公开测试版</span><svg><use href="#arrow"/></svg>
           </a>
-          <h1><span data-en="Describe it.">用一句话，</span><br><span data-en="Make it ">让机械</span><em data-en="move.">动起来。</em></h1>
-          <p data-en="Circle a gear and ask AI for six holes. Refine your design in Mekainism CAD with sketches or code, then run the assembly.">在 Mekainism 里圈出齿轮，告诉 AI「把减重孔改成六个」。用草图或代码精调尺寸，再试跑整套机构。</p>
+          <h1><span data-en="One prompt.">一句话，</span><br><em data-en="261 parts.">261 个零件。</em></h1>
+          <p data-en="Mekainism generated this 40:1 two-stage gearbox in one go, right down to the dipstick. You're seeing the first build with no manual edits.">从斜齿轮到油尺，整台 40∶1 二级减速机<br>由 Mekainism 一次生成。首版未经手工修改。</p>
+          <div class="build-info">
+            <span>GPT-6.2 Sol · xhigh</span>
+            <span><span data-en="This run">建模仅花</span> <b>$1.50</b></span>
+            <button id="read-prompt" aria-haspopup="dialog"><span data-en="Prompt">看提示词</span><svg><use href="#external"/></svg></button>
+          </div>
           <div class="cta">
             <a class="button primary" href="#download"><svg><use href="#win"/></svg><span data-en="Get for Windows">免费下载</span></a>
-            <button class="button" id="watch"><svg><use href="#play"/></svg><span data-en="Watch film">观看短片</span><small>00:18</small></button>
+            <button class="button" id="watch"><svg><use href="#play"/></svg><span data-en="Watch film">观看短片</span><small>00:22</small></button>
           </div>
           <p class="platform">Windows 10 / 11 x64 <span>·</span> <span data-en="Free during public beta">公测期间全功能免费</span></p>
         </div>
 
         <div class="showcase">
           <div class="model">
-            <svg class="draft" viewBox="0 0 900 636" aria-hidden="true">
-              <g transform="translate(450 357) rotate(-27)">
-                <path stroke-dasharray="28 5 3 5" d="M-550 0H550"/>
-                <ellipse rx="177" ry="279"/>
-                <ellipse rx="187" ry="295" stroke-dasharray="1 9" stroke-width="5"/>
-                <path d="M0-316v44M0 272v44M-210 0h46m328 0h46"/>
-              </g>
-              <path d="M80 151h14m-7-7v14M812 526h14m-7-7v14M790 37h12m-6-6v12M163 567h14m-7-7v14"/>
-            </svg>
-            <img id="poster" src="assets/images/drive.webp" fetchpriority="high" alt="斜齿轮、滚珠轴承和阶梯轴的爆炸图">
-            <canvas id="drive" tabindex="0" aria-label="拖动或使用方向键旋转传动组件"></canvas>
-            <div class="labels">
-              <svg viewBox="0 0 900 636" aria-hidden="true">
-                <path d="M349 224 254 129H144M374 522l84 84h302"/>
-                <circle cx="349" cy="224" r="5"/><circle cx="374" cy="522" r="5"/>
-              </svg>
-              <a href="#sandbox" data-focus="gear" class="gear-tag"><span data-en="Helical gear">斜齿轮</span><svg><use href="#external"/></svg></a>
-              <a href="#sandbox" data-focus="bearing" class="bearing-tag"><span data-en="Ball bearing">深沟球轴承</span><svg><use href="#external"/></svg></a>
-            </div>
+            <video id="drive" muted playsinline loop preload="none" poster="assets/images/drive.webp" aria-label="40 比 1 二级减速机，拆下端盖、抬起箱盖，两级齿轮啮合运转" src="assets/videos/reducer-hero.mp4"></video>
           </div>
-          <div class="model-tools" hidden>
-            <div class="modes">
-              <button data-view="explode" aria-pressed="true"><svg><use href="#layers"/></svg><span data-en="Explode">爆炸图</span></button>
-              <button data-view="solid" aria-pressed="false"><svg><use href="#cube"/></svg><span data-en="Assemble">装配</span></button>
-              <button data-view="wire" aria-pressed="false"><svg><use href="#wire"/></svg><span data-en="Wire">线框</span></button>
-              <button class="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button>
-              <button class="reset" aria-label="复位"><svg><use href="#reset"/></svg></button>
+          <div class="model-tools">
+            <div class="modes" hidden>
+              <button data-view="closed"><svg><use href="#cube"/></svg><span data-en="Closed">整机</span></button>
+              <button data-view="lift"><svg><use href="#layers"/></svg><span data-en="Lift lid">开盖</span></button>
+              <button data-view="run"><svg><use href="#orbit"/></svg><span data-en="Run">运转</span></button>
+              <button class="toggle" aria-label="播放"><svg><use href="#play"/></svg></button>
+              <button class="reset" aria-label="重播"><svg><use href="#reset"/></svg></button>
             </div>
-            <span class="hint"><svg><use href="#orbit"/></svg><span data-en="Drag to orbit">拖动旋转</span></span>
+            <a class="inspect" href="#reducer"><span data-en="Cutaway">看剖面</span><svg><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
@@ -120,7 +107,12 @@
             <p data-en="Change the hole count. The array redistributes around the hub. Try changing the teeth and watch the profile rebuild.">拖动滑块，减重孔会沿轮毂重新均布。再改一下齿数，看看齿形怎么变。</p>
             <label><span data-en="Holes">减重孔</span><output for="holes">6</output><input id="holes" type="range" min="3" max="8" value="6"></label>
             <label><span data-en="Teeth">齿数</span><output for="teeth">32</output><input id="teeth" type="range" min="18" max="48" value="32"></label>
-            <a class="inline" id="fit" href="#top"><span data-en="Fit this gear into the assembly">装回首屏试转</span><svg><use href="#arrow"/></svg></a>
+            <div class="options">
+              <button data-fit="gear" aria-pressed="true" data-en="Gear">单件</button>
+              <button data-fit="solid" data-en="Assemble">装配试转</button>
+              <button data-fit="explode" data-en="Explode">爆炸图</button>
+              <button data-fit="wire" data-en="Wire">线框</button>
+            </div>
           </div>
           <button data-scene="bearing" aria-pressed="false"><b>02</b><span data-en="Race the bearing cage">保持架能追上内圈吗？</span><svg><use href="#arrow"/></svg></button>
           <div class="setup">
@@ -150,7 +142,7 @@
           <figure id="reducer" hidden>
             <figcaption>
               <strong data-en="Two-stage helical reducer">二级斜齿减速机</strong>
-              <span data-en="40:1 · 262 parts">40:1 · 262 个零件</span>
+              <span data-en="40:1 · 261 parts">40:1 · 261 个零件</span>
             </figcaption>
             <div class="reducer-images">
               <img data-shot="open" loading="lazy" src="assets/images/reducer-open.webp" alt="开盖后可见两对斜齿轮" data-alt="Two pairs of helical gears with the lid removed">
@@ -181,7 +173,7 @@
           </div>
         </div>
       </div>
-      <p class="note" data-en="The gearbox views are rendered from a Mekainism project. The other three demos are browser illustrations.">减速器图片由 Mekainism 工程装配渲染生成，其余三项为网页交互示意。</p>
+      <p class="note" data-en="The gearbox views and motion are rendered from the original CAD assembly and gear ratios. The other three demos are browser illustrations.">减速机图片和动画按首版 CAD 装配与齿数比渲染，其余三项为网页交互示意。</p>
       <p id="unavailable" hidden data-en="WebGL 2 is unavailable. You can still explore the rendered gearbox views.">此浏览器未提供 WebGL 2，仍可查看减速器剖面和装配图。</p>
     </section>
 
@@ -258,8 +250,14 @@
       <a href="https://github.com/LtSeed/Mekainism">GitHub<svg><use href="#external"/></svg></a>
     </div>
   </footer>
-  <dialog aria-labelledby="film-title">
-    <div><strong id="film-title" data-en="Mekainism  /  Drivetrain study · Concept film">Mekainism &nbsp; / &nbsp; 传动组件 · 概念短片</strong><button aria-label="关闭" autofocus><svg><use href="#plus"/></svg></button></div>
+  <dialog id="prompt" aria-labelledby="prompt-title">
+    <div><strong id="prompt-title" data-en="Original prompt in Chinese">建模原话</strong><button class="close" aria-label="关闭" autofocus><svg><use href="#plus"/></svg></button></div>
+    <blockquote lang="zh-CN">一个二级斜齿轮减速机构，要求做出来就能使用，所有要求打到行业标准水平，包含所有必要的特征与机构，例如油孔和油尺等。减速比40，输入1KNM，100rpm额定，设计寿命8年</blockquote>
+    <button id="copy-prompt" class="button" data-en="Copy prompt">复制原话</button>
+    <p data-en="The film uses the first CAD build and the project’s gear ratios. Service life and performance are design targets, not test results.">短片按首版装配和项目传动比渲染。原话里的寿命、性能等是设计目标，尚未经过实物验证。</p>
+  </dialog>
+  <dialog id="film" aria-labelledby="film-title">
+    <div><strong id="film-title" data-en="Mekainism  /  Inside the 40:1 gearbox">Mekainism &nbsp; / &nbsp; 拆开 40∶1 二级减速机</strong><button class="close" aria-label="关闭" autofocus><svg><use href="#plus"/></svg></button></div>
     <video controls playsinline preload="none" src="assets/videos/drive.mp4"></video>
   </dialog>
 </body>

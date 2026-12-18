@@ -26,6 +26,7 @@ function followLink() {
   }
 }
 $('a[href="#developer"]').onclick = () => { developer.open = true; };
+$('.inspect').onclick = () => { if (location.hash==='#reducer') followLink(); };
 window.addEventListener('hashchange', followLink);
 const links = [...nav.querySelectorAll('a')];
 function updateNav() {
@@ -38,20 +39,29 @@ function updateNav() {
 window.addEventListener('scroll', updateNav, {passive:true});
 updateNav();
 
-const dialog = $('dialog');
-const video = $('video');
-function closeFilm() {
-  video.pause();
-  dialog.close();
+const film = $('#film');
+const video = $('#film video');
+const promptDialog = $('#prompt');
+const dialogs = [film,promptDialog];
+function showDialog(dialog) {
+  dialog.showModal();
+  document.dispatchEvent(new Event('dialogopen'));
 }
 $('#watch').onclick = () => {
-  dialog.showModal();
+  showDialog(film);
   video.currentTime = 0;
-  video.play();
+  video.play().catch(error => {
+    // Direct links to #theater may need a tap on the native sound player.
+    if (error.name==='NotAllowedError') video.preload = 'auto';
+    else if (error.name!=='AbortError') throw error;
+  });
 };
-$('dialog button').onclick = closeFilm;
-dialog.oncancel = closeFilm;
-dialog.onclick = e => { if (e.target === dialog) closeFilm(); };
+$('#read-prompt').onclick = () => showDialog(promptDialog);
+film.onclose = () => video.pause();
+for (const dialog of dialogs) {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+}
 
 function choices(attribute, action) {
   const group = all('['+attribute+']');
@@ -66,7 +76,7 @@ choices('data-terminal', (name,button) => {
   $('#terminal').src = 'assets/icons/terminal/preview/'+name+'.png';
   $('#terminal').alt = button.textContent;
 });
-for (const button of all('.hashes button')) {
+for (const button of all('.hashes button, #copy-prompt')) {
   button.onclick = async () => {
     const code = button.previousElementSibling;
     try {
@@ -77,7 +87,9 @@ for (const button of all('.hashes button')) {
       window.getSelection().selectAllChildren(code);
       button.textContent = local('已选中，请手动复制','Selected. Copy manually.');
     }
-    setTimeout(() => { button.textContent = local('复制','Copy'); },2200);
+    setTimeout(() => {
+      button.textContent = button.id==='copy-prompt' ? local('复制原话','Copy prompt') : local('复制','Copy');
+    },2200);
   };
 }
 
@@ -88,7 +100,7 @@ function animate(container, paint) {
   let visible = false, last = 0, dirty = true, frame = 0;
   function tick(now) {
     frame = 0;
-    if (!visible || document.hidden || dialog.open) return;
+    if (!visible || document.hidden || dialogs.some(dialog => dialog.open)) return;
     if (dirty || (running && now-last >= 30)) {
       const dt = Math.min(.08, (now-last)/1000);
       last = now;
@@ -113,7 +125,7 @@ function animate(container, paint) {
   caption();
   document.addEventListener('language', caption);
   document.addEventListener('visibilitychange', redraw);
-  dialog.addEventListener('close', redraw);
+  for (const dialog of dialogs) dialog.addEventListener('close', redraw);
   new ResizeObserver(redraw).observe(container);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -152,62 +164,73 @@ function size(canvas) {
 }
 
 function initHero() {
-  const canvas = $('#drive');
-  const gl = canvas.getContext('webgl2',{antialias:false});
-  if (!gl) {
-    canvas.hidden = true;
-    $('.labels').hidden = true;
-    for (const button of all('[data-scene]:not([data-scene="assembly"])')) button.hidden = true;
-    $('[data-scene="assembly"]').setAttribute('aria-pressed',true);
-    $('#lab3d').hidden = true;
-    $('#reducer').hidden = false;
-    $('#unavailable').hidden = false;
-    return;
+  const clip = $('#drive');
+  const controls = $('.showcase .modes');
+  const toggle = controls.querySelector('.toggle');
+  const replay = controls.querySelector('.reset');
+  let visible = false, running = !reduced.matches, lifting = false;
+  function update() {
+    const t = clip.currentTime;
+    const poster = !clip.readyState && clip.paused;
+    const stage = poster || (t>=2.6 && t<10.6) ? 'run' :
+      (t<.65 || t>11.55) ? 'closed' : 'lift';
+    for (const item of all('[data-view]')) {
+      item.setAttribute('aria-pressed',item.dataset.view===stage);
+    }
+    toggle.title = running ? local('暂停','Pause') : local('播放','Play');
+    toggle.setAttribute('aria-label',toggle.title);
+    toggle.querySelector('use').setAttribute('href',running ? '#pause' : '#play');
+    replay.title = local('从整机重播','Replay from the start');
+    replay.setAttribute('aria-label',replay.title);
   }
-  const drive = new Drive(gl);
-  const gear = { teeth:32, holes:6 };
-  $('.model-tools').hidden = false;
-  let mode = 'explode', yaw, roll, changed, spin = .2, spread = 1;
-  function reset() {
-    yaw = .91;
-    roll = .47;
-    changed = false;
-    redraw();
+  function sync() {
+    if (running && visible && !document.hidden && !dialogs.some(dialog => dialog.open)) {
+      clip.play().catch(error => {
+        // A manual pause or seek can interrupt a pending play on slow connections.
+        if (error.name==='AbortError') return;
+        if (error.name!=='NotAllowedError') throw error;
+        // Browsers in power saving mode can require a tap even for muted video.
+        running = false;
+        update();
+      });
+    } else clip.pause();
+    update();
   }
-  const redraw = animate($('.showcase'), (dt,elapsed) => {
-    size(canvas);
-    spin += dt*.31;
-    const target = mode==='solid' ? 0 : 1;
-    spread += (target-spread) * (reduced.matches ? 1 : 1-Math.exp(-8*elapsed));
-    if (Math.abs(target-spread)<.001) spread = target;
-    const span = Math.max(122+62*spread, (103+27*spread)*canvas.width/canvas.height);
-    // Keep the focal point continuous when the visitor starts dragging.
-    const side = Math.sin(yaw);
-    const extra = Math.max(0,Math.abs(side)-.79) * 92;
-    drive.draw({yaw,roll,spin,spread,wire:mode==='wire',...gear,
-      span: span + spread*extra,
-      pan:[0,spread*8*side*Math.sin(roll)/.358]});
-    $('.labels').hidden = changed || spread<=.98;
-    $('.draft').style.opacity = changed ? 0 : 1;
-    $('#poster').hidden = true;
-    return target !== spread;
+  function start(time,play,openOnly=false) {
+    lifting = openOnly;
+    running = play;
+    // With reduced motion, the first action can be a seek before any playback.
+    if (!clip.readyState) clip.preload = 'auto';
+    clip.currentTime = time;
+    sync();
+  }
+  choices('data-view',view => {
+    if (view==='closed') start(.24,false);
+    if (view==='lift') start(reduced.matches ? 2.55 : .65,!reduced.matches,!reduced.matches);
+    if (view==='run') start(2.6,true);
   });
-  choices('data-view', view => { mode=view; redraw(); });
-  orbit(canvas,(x,y)=>{
-    yaw+=x;
-    roll=Math.min(.66,Math.max(-.66,roll+y));
-    changed=true;
-    redraw();
-  });
-  $('.showcase .reset').onclick = reset;
-  $('#fit').onclick = () => {
-    gear.holes = Number($('#holes').value);
-    gear.teeth = Number($('#teeth').value);
-    $('[data-view="solid"]').click();
-    reset();
+  clip.ontimeupdate = () => {
+    // A visitor who chose "Lift lid" can inspect the stationary gears.
+    if (lifting && clip.currentTime>=2.55) start(2.55,false);
+    else update();
   };
-  reset();
-  initLab();
+  toggle.onclick = () => { lifting=false; running=!running; sync(); };
+  replay.onclick = () => start(0,true);
+  document.addEventListener('language', () => {
+    clip.setAttribute('aria-label',local('40 比 1 二级减速机，拆下端盖、抬起箱盖，两级齿轮啮合运转',
+      '40:1 two-stage gearbox opening to reveal both gear pairs in motion'));
+    update();
+  });
+  document.addEventListener('visibilitychange',sync);
+  document.addEventListener('dialogopen',sync);
+  for (const dialog of dialogs) dialog.addEventListener('close',sync);
+  reduced.addEventListener('change', () => { running=!reduced.matches; sync(); });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(clip);
+  controls.hidden = false;
+  update();
 }
 
 function initReducer() {
@@ -246,6 +269,16 @@ function initReducer() {
 function initLab() {
   const detail = $('#detail'), study = $('#study');
   const holes = $('#holes'), teeth = $('#teeth'), rpm = $('#rpm');
+  const gl = detail.getContext('webgl2',{antialias:false});
+  if (!gl) {
+    for (const button of all('[data-scene]:not([data-scene="assembly"])')) button.hidden = true;
+    $('[data-scene="assembly"]').setAttribute('aria-pressed',true);
+    $('#lab3d').hidden = true;
+    $('#reducer').hidden = false;
+    $('#unavailable').hidden = false;
+    return;
+  }
+  let fit = 'gear';
   let renderer, viewport, scene = 'gear', angle = 0, time = 0, gravity = 1;
   let yaw = .63, tilt = .35;
   function reset() {
@@ -263,13 +296,15 @@ function initLab() {
     time += dt;
     angle += dt * (scene==='bearing' ? rpm.value*Math.PI/30 : .35);
     if (useDrive) {
-      renderer ??= new Drive(detail.getContext('webgl2',{antialias:false}));
+      renderer ??= new Drive(gl);
       const gear = scene==='gear';
       const center = gear ? 0 : -18.5*Math.sin(yaw);
-      renderer.draw({yaw,roll:tilt,spin:angle,spread:0,
-        only:gear ? ['gear'] : ['balls','rim','race'],
+      const spread = gear && (fit==='explode' || fit==='wire') ? 1 : 0;
+      const span = spread ? Math.max(210,155*aspect) : fit==='solid' ? Math.max(136,112*aspect) : 112*Math.max(1,aspect);
+      renderer.draw({yaw,roll:tilt,spin:angle,spread,wire:gear && fit==='wire',
+        only:gear ? (fit==='gear' ? ['gear'] : undefined) : ['balls','rim','race'],
         holes:Number(holes.value),teeth:Number(teeth.value),
-        span:(gear ? 112 : 77)*Math.max(1,aspect),
+        span:gear ? span : 77*Math.max(1,aspect),
         pan:[center*Math.cos(tilt),center*Math.sin(tilt)]});
     } else {
       viewport ??= new MekainismCadViewport(study);
@@ -294,9 +329,7 @@ function initLab() {
     study.hidden = !detail.hidden;
     reset();
   });
-  for (const link of all('[data-focus]')) {
-    link.onclick = () => $('[data-scene="'+link.dataset.focus+'"]').click();
-  }
+  choices('data-fit', value => { fit=value; redraw(); });
   choices('data-gravity', value => { gravity=Number(value); redraw(); });
   for (const slider of [holes,teeth,rpm]) {
     slider.oninput = () => {
@@ -325,9 +358,10 @@ $('#language').onclick = () => {
   for (const canvas of all('canvas')) canvas.setAttribute('aria-label', local('拖动或使用方向键旋转模型','Drag or use the arrow keys to orbit'));
   menu.setAttribute('aria-label',local('菜单','Menu'));
   nav.setAttribute('aria-label',local('导航','Navigation'));
-  $('dialog button').setAttribute('aria-label',local('关闭','Close'));
+  for (const button of all('dialog .close')) button.setAttribute('aria-label',local('关闭','Close'));
   document.dispatchEvent(new Event('language'));
 };
 initReducer();
 initHero();
+initLab();
 followLink();
