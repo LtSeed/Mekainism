@@ -112,8 +112,24 @@ input { width: 100%; accent-color: var(--accent); margin: 8px 0 0; cursor: point
 .preview { position: relative; min-height: 480px; background: radial-gradient(#22252a,#101113); }
 .preview .modes, .preview .hint { position: absolute; bottom: 22px; right: 22px; }
 .preview .hint { bottom: 34px; left: 22px; right: auto; pointer-events: none; }
+#lab3d, #reducer { position: absolute; inset: 0; }
+#reducer { display: grid; grid-template-rows: auto 1fr auto; margin: 0; padding: 18px 0; }
+#reducer figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-inline: 5%; }
+#reducer figcaption span { font: 14px var(--mono); color: var(--accent); }
+.reducer-images { position: relative; }
+.reducer-images img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.comparing [data-shot="open"] { clip-path: inset(0 0 0 var(--split)); }
+.comparing [data-shot="cut"] { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.reducer-images:not(.comparing) :is(.divider, input) { display: none; }
+.divider { position: absolute; top: 3%; bottom: 3%; left: var(--split); width: 2px; background: var(--accent); transform: translateX(-50%); }
+.divider svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); border-radius: 50%; width: 38px; height: 38px; padding: 6px; color: var(--paper); background: var(--accent); box-shadow: 0 0 0 4px #1115; }
+#compare { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.comparing:has(:focus-visible) .divider svg { outline: 2px solid white; outline-offset: 2px; }
+.reducer-caption { text-align: center; font-size: 14px; color: var(--muted); }
 .options { display: flex; gap: 8px; flex-wrap: wrap; }
 .options button { border: 1px solid var(--rule); padding: 6px 12px; border-radius: 6px; font-size: 14px; }
+.options.views { display: grid; grid-template-columns: repeat(3,1fr); }
+.views button { padding: 8px 4px; font-size: 13px; }
 .options [aria-pressed="true"] { color: var(--accent); border-color: currentColor; }
 .note { color: var(--faint); font-size: 13px; margin-top: 20px; }
 #ecosystem { background: #111215; border-block: 1px solid var(--rule); }
@@ -221,6 +237,10 @@ body:has(dialog[open]) { overflow: hidden; }
   .preview { min-height: 0; height: clamp(310px,84vw,440px); order: -1; }
   .preview .modes { bottom: 10px; right: 10px; }
   .preview .hint { bottom: 20px; left: 14px; }
+  #reducer { padding: 12px 0; }
+  #reducer figcaption { font-size: 14px; }
+  #reducer figcaption span, .reducer-caption { font-size: 12px; }
+  .divider svg { width: 32px; height: 32px; }
   h2 { font-size: 32px; margin-bottom: 24px; }
   .block { padding-block: 58px; }
   #download .cta { flex-direction: column; }

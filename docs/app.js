@@ -20,6 +20,10 @@ const developer = $('#developer');
 function followLink() {
   if (location.hash === '#developer') developer.open = true;
   if (location.hash === '#theater' || location.hash === '#all-videos') $('#watch').click();
+  if (location.hash === '#reducer') {
+    $('[data-scene="assembly"]').click();
+    $('.lab').scrollIntoView();
+  }
 }
 $('a[href="#developer"]').onclick = () => { developer.open = true; };
 window.addEventListener('hashchange', followLink);
@@ -153,8 +157,10 @@ function initHero() {
   if (!gl) {
     canvas.hidden = true;
     $('.labels').hidden = true;
-    $('.lab').hidden = true;
-    $('#sandbox .note').hidden = true;
+    for (const button of all('[data-scene]:not([data-scene="assembly"])')) button.hidden = true;
+    $('[data-scene="assembly"]').setAttribute('aria-pressed',true);
+    $('#lab3d').hidden = true;
+    $('#reducer').hidden = false;
     $('#unavailable').hidden = false;
     return;
   }
@@ -204,10 +210,43 @@ function initHero() {
   initLab();
 }
 
+function initReducer() {
+  const box = $('.reducer-images');
+  const slider = $('#compare');
+  const photos = box.querySelectorAll('[data-shot]');
+  const captions = all('#reducer [data-caption]');
+  function reveal() {
+    box.style.setProperty('--split',slider.value+'%');
+    slider.setAttribute('aria-valuetext',local('剖面占比 ','Section ')+slider.value+'%');
+  }
+  function translate() {
+    slider.setAttribute('aria-label',local('拖动对比轴心剖面和开盖图','Compare the section with the open gearbox'));
+    for (const img of photos) {
+      img.dataset.zhAlt ??= img.alt;
+      img.alt = local(img.dataset.zhAlt,img.dataset.alt);
+    }
+    reveal();
+  }
+  slider.oninput = reveal;
+  document.addEventListener('language', translate);
+  translate();
+  function select(name) {
+    const comparing = name === 'compare';
+    box.classList.toggle('comparing',comparing);
+    const visible = comparing ? ['open','cut'] : [name];
+    for (const img of photos) {
+      img.hidden = !visible.includes(img.dataset.shot);
+    }
+    for (const caption of captions) caption.hidden = caption.dataset.caption !== name;
+  }
+  choices('data-part',select);
+  select('compare');
+}
+
 function initLab() {
   const detail = $('#detail'), study = $('#study');
-  const holes = $('#holes'), teeth = $('#teeth'), rpm = $('#rpm'), spread = $('#spread');
-  let renderer, viewport, scene = 'gear', angle = 0, time = 0, gravity = 1, part = 'gearMain';
+  const holes = $('#holes'), teeth = $('#teeth'), rpm = $('#rpm');
+  let renderer, viewport, scene = 'gear', angle = 0, time = 0, gravity = 1;
   let yaw = .63, tilt = .35;
   function reset() {
     yaw = scene==='cable' ? .16 : .63;
@@ -215,7 +254,8 @@ function initLab() {
     redraw();
   }
 
-  const redraw = animate($('.preview'), dt => {
+  const redraw = animate($('#lab3d'), dt => {
+    if (scene==='assembly') return false;
     const useDrive = !detail.hidden;
     const canvas = useDrive ? detail : study;
     size(canvas);
@@ -233,14 +273,10 @@ function initLab() {
         pan:[center*Math.cos(tilt),center*Math.sin(tilt)]});
     } else {
       viewport ??= new MekainismCadViewport(study);
-      const cable = scene==='cable';
       viewport.render({
-        focusMode:scene,yaw,pitch:tilt,dist:Math.max(1,1.55/aspect)*(cable ? 192 : 235+Number(spread.value)*.38),
-        target:cable ? [0,-3,0] : [0,0,0],spinAngle:time*.65,
-        sectionEnabled:!cable && part!=='off',sectionZ:1.8,
-        selectedPartId:part==='all' ? null : part,explode:Number(spread.value)/100,
-        showCable:cable,cableGravitySag:gravity*(16+Math.sin(time*2.4)*4),
-        cableSway:gravity*Math.cos(time*2)*4,bearingDynamicsOn:true
+        focusMode:'cable',yaw,pitch:tilt,dist:Math.max(1,1.55/aspect)*192,
+        target:[0,-3,0],showCable:true,cableGravitySag:gravity*(16+Math.sin(time*2.4)*4),
+        cableSway:gravity*Math.cos(time*2)*4
       });
     }
     return false;
@@ -248,7 +284,13 @@ function initLab() {
 
   choices('data-scene', name => {
     scene=name;
-    detail.hidden = scene==='assembly' || scene==='cable';
+    $('#lab3d').hidden = scene==='assembly';
+    $('#reducer').hidden = scene!=='assembly';
+    if (scene==='assembly') {
+      if (matchMedia('(max-width:760px)').matches) $('.lab').scrollIntoView();
+      return;
+    }
+    detail.hidden = scene==='cable';
     study.hidden = !detail.hidden;
     reset();
   });
@@ -256,10 +298,9 @@ function initLab() {
     link.onclick = () => $('[data-scene="'+link.dataset.focus+'"]').click();
   }
   choices('data-gravity', value => { gravity=Number(value); redraw(); });
-  choices('data-part', value => { part=value; redraw(); });
-  for (const slider of [holes,teeth,rpm,spread]) {
+  for (const slider of [holes,teeth,rpm]) {
     slider.oninput = () => {
-      slider.previousElementSibling.value = slider.value + (slider===rpm ? ' rpm' : slider===spread ? '%' : '');
+      slider.previousElementSibling.value = slider.value + (slider===rpm ? ' rpm' : '');
       $('#cage').value = (rpm.value*.5*(1-4.5/19.5)).toFixed(1)+' rpm';
       redraw();
     };
@@ -287,5 +328,6 @@ $('#language').onclick = () => {
   $('dialog button').setAttribute('aria-label',local('关闭','Close'));
   document.dispatchEvent(new Event('language'));
 };
-followLink();
+initReducer();
 initHero();
+followLink();

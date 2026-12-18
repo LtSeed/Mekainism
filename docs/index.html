@@ -133,25 +133,56 @@
             <p data-en="Both terminals stay in place. Change gravity and compare how far the cable sags and swings.">两端的位置不变。切换重力，比较线缆中段的下垂和摆动幅度。</p>
             <div class="options"><button data-gravity="0">0 g</button><button data-gravity="1" aria-pressed="true">1 g</button><button data-gravity="2">2 g</button></div>
           </div>
-          <button data-scene="assembly" aria-pressed="false"><b>04</b><span data-en="Sketch through an assembly">剖开装配，选中一个零件</span><svg><use href="#arrow"/></svg></button>
+          <button data-scene="assembly" aria-pressed="false"><b>04</b><span data-en="Cut through a two-stage gearbox">剖开一台二级减速器</span><svg><use href="#arrow"/></svg></button>
           <div class="setup">
-            <p data-en="The active part has continuous hatching. Other cut parts use dashed lines as references.">选中零件的截面用实线标出，其他零件保留虚线参考，画草图时仍能看见装配关系。</p>
-            <div class="options"><button data-part="gearMain" aria-pressed="true" data-en="Gear">主齿轮</button><button data-part="shaftInput" data-en="Shaft">输入轴</button><button data-part="all" data-en="All">全部</button><button data-part="off" data-en="Solid">实体</button></div>
-            <label><span data-en="Spread">拆分距离</span><output for="spread">0%</output><input id="spread" type="range" min="0" max="100" value="0"></label>
+            <p data-en="How do 40 turns become one? Drag the divider to see through all three shafts. Select the input shaft or output wheel to highlight its section.">输入轴转 40 圈，输出轴为什么只转 1 圈？拖动分界线，沿三根轴的中心看进去。选中输入轴或低速大齿轮，查看橙色高亮的截面。</p>
+            <div class="options views">
+              <button data-part="compare" aria-pressed="true" data-en="Compare">剖面对照</button>
+              <button data-part="open" data-en="Lid off">开盖</button>
+              <button data-part="cut" data-en="Section">轴心剖面</button>
+              <button data-part="closed" data-en="Exterior">整机</button>
+              <button data-part="shaft" data-en="Input shaft">输入轴</button>
+              <button data-part="wheel" data-en="Low-speed wheel">低速大齿轮</button>
+            </div>
           </div>
         </div>
         <div class="preview">
-          <canvas id="detail" tabindex="0" aria-label="拖动或使用方向键旋转模型"></canvas>
-          <canvas id="study" tabindex="0" aria-label="拖动或使用方向键旋转模型" hidden></canvas>
-          <span class="hint"><svg><use href="#orbit"/></svg><span data-en="Drag to orbit">拖动旋转</span></span>
-          <div class="modes">
-            <button class="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button>
-            <button class="reset" aria-label="复位"><svg><use href="#reset"/></svg></button>
+          <figure id="reducer" hidden>
+            <figcaption>
+              <strong data-en="Two-stage helical reducer">二级斜齿减速机</strong>
+              <span data-en="40:1 · 262 parts">40:1 · 262 个零件</span>
+            </figcaption>
+            <div class="reducer-images">
+              <img data-shot="open" loading="lazy" src="assets/images/reducer-open.webp" alt="开盖后可见两对斜齿轮" data-alt="Two pairs of helical gears with the lid removed">
+              <img data-shot="cut" loading="lazy" src="assets/images/reducer-cut.webp" alt="沿输入轴、中间轴和输出轴剖开的装配" data-alt="Section through all three shafts" hidden>
+              <img data-shot="closed" loading="lazy" src="assets/images/reducer-closed.webp" alt="完整箱体和输出轴" data-alt="Closed housing and output shaft" hidden>
+              <img data-shot="shaft" loading="lazy" src="assets/images/reducer-shaft.webp" alt="剖视图中橙色标出输入轴" data-alt="Input shaft highlighted in orange" hidden>
+              <img data-shot="wheel" loading="lazy" src="assets/images/reducer-wheel.webp" alt="剖视图中橙色标出低速级 125 齿大齿轮" data-alt="Low-speed wheel highlighted in orange" hidden>
+              <div class="divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></div>
+              <input type="range" min="0" max="100" value="36" id="compare" aria-label="拖动对比轴心剖面和开盖图">
+            </div>
+            <div class="reducer-caption" aria-live="polite">
+              <span data-caption="compare" data-en="Section on the left · Lid off on the right">左侧剖面 · 右侧开盖</span>
+              <span data-caption="open" data-en="Gear ratio  (168 ÷ 25) × (125 ÷ 21) = 40" hidden>两级传动比 (168 ÷ 25) × (125 ÷ 21) = 40</span>
+              <span data-caption="cut" data-en="Section through the three parallel shafts" hidden>沿三根平行轴的轴心剖开</span>
+              <span data-caption="closed" data-en="Assembled housing and output shaft" hidden>合箱后的整机和输出轴</span>
+              <span data-caption="shaft" data-en="Input shaft · 25-tooth pinion" hidden>输入轴 · 配合 25 齿小齿轮</span>
+              <span data-caption="wheel" data-en="Output wheel · 125 teeth" hidden>低速级大齿轮 · 125 齿</span>
+            </div>
+          </figure>
+          <div id="lab3d">
+            <canvas id="detail" tabindex="0" aria-label="拖动或使用方向键旋转模型"></canvas>
+            <canvas id="study" tabindex="0" aria-label="拖动或使用方向键旋转模型" hidden></canvas>
+            <span class="hint"><svg><use href="#orbit"/></svg><span data-en="Drag to orbit">拖动旋转</span></span>
+            <div class="modes">
+              <button class="toggle" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+              <button class="reset" aria-label="复位"><svg><use href="#reset"/></svg></button>
+            </div>
           </div>
         </div>
       </div>
-      <p class="note" data-en="These interactive illustrations run in your browser. Use the desktop app for CAD modeling and simulation.">以上为网页交互示意。精确建模与仿真请使用桌面版。</p>
-      <p id="unavailable" hidden data-en="WebGL 2 is unavailable here. Watch the short film at the top of the page to see the model in motion.">此浏览器未提供 WebGL 2，可在页首观看模型短片。</p>
+      <p class="note" data-en="The gearbox views are rendered from a Mekainism project. The other three demos are browser illustrations.">减速器图片由 Mekainism 工程装配渲染生成，其余三项为网页交互示意。</p>
+      <p id="unavailable" hidden data-en="WebGL 2 is unavailable. You can still explore the rendered gearbox views.">此浏览器未提供 WebGL 2，仍可查看减速器剖面和装配图。</p>
     </section>
 
     <section id="ecosystem" class="block">
