@@ -1,8 +1,8 @@
 # Mekainism
 
-> **AI 驱动的下一代参数化三维机械 CAD、标准件与多物理场仿真工作台**  
+> **新时代机械工程师的三维模型 Harness · 参数化三维机械 CAD、标准件与多物理场仿真工作台**  
 > 基于 **OpenCASCADE (OCCT 8.0.2)** 精确 B-Rep 与 **Manifold 4.1.0** 快速水密网格双几何内核 · 开箱即用（内置 JDK 17 + 48 项原生 OCCT 库 + OpenCode 智能引擎）  
-> [**打开官方交互主页**](https://ltseed.github.io/Mekainism/) · 一句话生成 261 个零件。看 [22 秒短片](https://ltseed.github.io/Mekainism/#theater) 拆开这台 40∶1 二级斜齿减速机，或[拖动剖面](https://ltseed.github.io/Mekainism/#reducer)查看两级传动。
+> [**打开官方交互主页**](https://ltseed.github.io/Mekainism/) · 一条设计需求生成 261 个零件：查看 [22 秒演示视频](https://ltseed.github.io/Mekainism/#theater) 或[轴心剖面对照](https://ltseed.github.io/Mekainism/#reducer)，检视这台未做手工修模的 40:1 二级斜齿减速机。
 
 [![Latest Release](https://img.shields.io/github/v/release/LtSeed/Mekainism?style=flat-square&color=0ea5e9)](https://github.com/LtSeed/Mekainism/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-2563eb?style=flat-square)](#下载与安装)
