@@ -88,7 +88,7 @@ for (const button of all('.hashes button, #copy-prompt')) {
       button.textContent = local('已选中，请手动复制','Selected. Copy manually.');
     }
     setTimeout(() => {
-      button.textContent = button.id==='copy-prompt' ? local('复制原话','Copy prompt') : local('复制','Copy');
+      button.textContent = button.id==='copy-prompt' ? local('复制提示词','Copy prompt') : local('复制','Copy');
     },2200);
   };
 }
@@ -217,8 +217,8 @@ function initHero() {
   toggle.onclick = () => { lifting=false; running=!running; sync(); };
   replay.onclick = () => start(0,true);
   document.addEventListener('language', () => {
-    clip.setAttribute('aria-label',local('40 比 1 二级减速机，拆下端盖、抬起箱盖，两级齿轮啮合运转',
-      '40:1 two-stage gearbox opening to reveal both gear pairs in motion'));
+    clip.setAttribute('aria-label',local('40:1 二级斜齿减速机：拆下端盖、抬起箱盖，展示两级斜齿轮啮合运转',
+      '40:1 two-stage helical gearbox opening to show both gear pairs in mesh'));
     update();
   });
   document.addEventListener('visibilitychange',sync);
@@ -243,7 +243,7 @@ function initReducer() {
     slider.setAttribute('aria-valuetext',local('剖面占比 ','Section ')+slider.value+'%');
   }
   function translate() {
-    slider.setAttribute('aria-label',local('拖动对比轴心剖面和开盖图','Compare the section with the open gearbox'));
+    slider.setAttribute('aria-label',local('拖动分割线对比轴心剖面与开盖视图','Drag to compare the section view with the open gearbox'));
     for (const img of photos) {
       img.dataset.zhAlt ??= img.alt;
       img.alt = local(img.dataset.zhAlt,img.dataset.alt);
@@ -350,7 +350,7 @@ function initLab() {
 $('#language').onclick = () => {
   english = !english;
   document.documentElement.lang = local('zh-CN','en');
-  document.title = local('Mekainism — AI 参数化机械 CAD','Mekainism — AI-assisted mechanical CAD');
+  document.title = local('Mekainism · 新时代机械工程师的三维模型 Harness','Mekainism · The 3D Model Harness for Next-Gen Mechanical Engineers');
   for (const el of all('[data-en]')) {
     el.dataset.zh ??= el.innerHTML;
     el.innerHTML = local(el.dataset.zh, el.dataset.en);

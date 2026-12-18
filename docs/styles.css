@@ -96,7 +96,7 @@ canvas:active { cursor: grabbing; }
 .block { padding-block: clamp(76px,8vw,140px); }
 .kicker { font: 600 13px var(--mono); letter-spacing: .12em; color: var(--accent); display: flex; align-items: center; gap: 12px; }
 .kicker::before { content: ""; height: 2px; width: 32px; background: currentColor; }
-h2 { font-size: clamp(36px,3.6vw,62px); letter-spacing: -.046em; line-height: 1.3; margin: 16px 0 36px; text-wrap: balance; }
+h2 { font-size: clamp(29px,3.6vw,62px); letter-spacing: -.046em; line-height: 1.3; margin: 16px 0 36px; text-wrap: balance; }
 .lab { display: grid; grid-template-columns: 38% 62%; border-block: 1px solid var(--rule); }
 .experiments { padding-right: 8%; }
 .experiments > button { width: 100%; display: flex; align-items: center; gap: 16px; font-size: clamp(17px,1.44vw,23px); font-weight: 600; color: var(--muted); text-align: left; padding-block: 26px; }

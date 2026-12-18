@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Mekainism">
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#102E36"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M11.5 25 20 19.5 33.5 28 M37.5 25 49 18 M37.5 32 50 39.5 37.5 47" stroke="#54DFC2" stroke-width="3"/>
-    <path d="M11.5 47 V25 L24.5 33.5 37.5 25 V47" stroke="#F2F9EF" stroke-width="4.2"/>
-  </g>
-  <g fill="#54DFC2">
-    <path d="M49 10 C50.2 15.5 51.5 16.8 57 18 C51.5 19.2 50.2 20.5 49 26 C47.8 20.5 46.5 19.2 41 18 C46.5 16.8 47.8 15.5 49 10Z"/>
-    <circle cx="50" cy="39.5" r="3.9"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#101115" stroke="#262932" stroke-width="1.2"/>
+  <g transform="translate(8 8.04) scale(0.75)">
+    <path fill="#ff692e" d="M 4 14.47 L 15.2 8 L 32 17.7 L 48.8 8 L 60 14.47 V 16.2 L 33.8 31.33 A 3.6 3.6 0 0 1 30.2 31.33 L 16.8 23.59 V 41.14 L 9.8 45.18 V 49.28 L 16.8 45.24 V 55.89 L 4 48.5 Z M 47.2 27.69 L 60 20.3 V 48.5 L 47.2 55.89 Z"/>
   </g>
 </svg>

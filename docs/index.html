@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mekainism — AI 参数化机械 CAD</title>
-  <meta name="description" content="一句话生成 261 个零件。看 Mekainism 的 40∶1 二级斜齿减速机开盖运转，查看建模原话，拖动剖面研究两级传动。下载 Windows x64 公开测试版。">
+  <title>Mekainism · 新时代机械工程师的三维模型 Harness</title>
+  <meta name="description" content="Mekainism：新时代机械工程师的三维模型 Harness。基于 OCCT 与 Manifold 双几何内核，内置 3,007 项标准件与 1,483 把 CNC 刀具，支持 AI 装配生成、代码/DSL/三维草图联动、工程图与 STEP 导出。">
   <link rel="icon" href="assets/icons/mark.svg">
   <link rel="stylesheet" href="styles.css">
   <script defer src="js/drive.js"></script>
@@ -34,12 +34,12 @@
 
   <header>
     <div class="wrap topbar">
-      <a class="brand" href="#top"><img src="assets/icons/mark.svg" alt="">Mekainism</a>
+      <a class="brand" href="#top"><img src="assets/icons/mark.svg" alt=""><span>Mek<em>ai</em>nism</span></a>
       <nav id="links" aria-label="导航">
         <a href="#top" data-en="Overview">产品概览</a>
-        <a href="#sandbox" data-en="Playground">在线体验</a>
+        <a href="#sandbox" data-en="Demos">交互演示</a>
         <a href="#ecosystem" data-en="Features">核心功能</a>
-        <a href="#developer" data-en="Developers">开发者</a>
+        <a href="#developer" data-en="Plugins">插件扩展</a>
       </nav>
       <div class="actions">
         <button id="language"><svg><use href="#globe"/></svg><span data-en="中">EN</span></button>
@@ -54,35 +54,35 @@
       <div class="wrap intro">
         <div class="pitch">
           <a class="release" href="https://github.com/LtSeed/Mekainism/releases/tag/v3.2.1">
-            <i></i><b data-en="AI Mechanical CAD">AI 机械 CAD</b><span data-en="v3.2.1 Public beta">v3.2.1 公开测试版</span><svg><use href="#arrow"/></svg>
+            <i></i><b data-en="3D Model Harness">三维模型 Harness</b><span data-en="v3.2.1 Public Beta">v3.2.1 公开测试版</span><svg><use href="#arrow"/></svg>
           </a>
-          <h1><span data-en="One prompt.">一句话，</span><br><em data-en="261 parts.">261 个零件。</em></h1>
-          <p data-en="Mekainism generated this 40:1 two-stage gearbox in one go, right down to the dipstick. You're seeing the first build with no manual edits.">从斜齿轮到油尺，整台 40∶1 二级减速机<br>由 Mekainism 一次生成。首版未经手工修改。</p>
+          <h1><span data-en="One spec brief">一条设计需求</span><br><em data-en="261 CAD parts">生成 261 个零件</em></h1>
+          <p data-en="This 40:1 two-stage helical gearbox, complete with gear pairs, shafts, housing, bearings, and dipstick, was built in a single run with no manual edits.">这台 40:1 二级斜齿减速机包含齿轮副、轴系、箱体、轴承与油尺，<br>单次运行直接输出，未做手工修模。</p>
           <div class="build-info">
             <span>GPT-6.2 Sol · xhigh</span>
-            <span><span data-en="This run">建模仅花</span> <b>$1.50</b></span>
-            <button id="read-prompt" aria-haspopup="dialog"><span data-en="Prompt">看提示词</span><svg><use href="#external"/></svg></button>
+            <span><span data-en="Run cost">单次成本</span> <b>$1.50</b></span>
+            <button id="read-prompt" aria-haspopup="dialog"><span data-en="View prompt">查看提示词</span><svg><use href="#external"/></svg></button>
           </div>
           <div class="cta">
-            <a class="button primary" href="#download"><svg><use href="#win"/></svg><span data-en="Get for Windows">免费下载</span></a>
-            <button class="button" id="watch"><svg><use href="#play"/></svg><span data-en="Watch film">观看短片</span><small>00:22</small></button>
+            <a class="button primary" href="#download"><svg><use href="#win"/></svg><span data-en="Download">免费下载</span></a>
+            <button class="button" id="watch"><svg><use href="#play"/></svg><span data-en="Watch demo">演示视频</span><small>00:22</small></button>
           </div>
-          <p class="platform">Windows 10 / 11 x64 <span>·</span> <span data-en="Free during public beta">公测期间全功能免费</span></p>
+          <p class="platform">Windows 10 / 11 x64 <span>·</span> <span data-en="Full features free in public beta">公测期间全功能免费</span></p>
         </div>
 
         <div class="showcase">
           <div class="model">
-            <video id="drive" muted playsinline loop preload="none" poster="assets/images/drive.webp" aria-label="40 比 1 二级减速机，拆下端盖、抬起箱盖，两级齿轮啮合运转" src="assets/videos/reducer-hero.mp4"></video>
+            <video id="drive" muted playsinline loop preload="none" poster="assets/images/drive.webp" aria-label="40:1 二级斜齿减速机：拆下端盖、抬起箱盖，展示两级斜齿轮啮合运转" src="assets/videos/reducer-hero.mp4"></video>
           </div>
           <div class="model-tools">
             <div class="modes" hidden>
               <button data-view="closed"><svg><use href="#cube"/></svg><span data-en="Closed">整机</span></button>
-              <button data-view="lift"><svg><use href="#layers"/></svg><span data-en="Lift lid">开盖</span></button>
-              <button data-view="run"><svg><use href="#orbit"/></svg><span data-en="Run">运转</span></button>
+              <button data-view="lift"><svg><use href="#layers"/></svg><span data-en="Open lid">开盖</span></button>
+              <button data-view="run"><svg><use href="#orbit"/></svg><span data-en="Running">运转</span></button>
               <button class="toggle" aria-label="播放"><svg><use href="#play"/></svg></button>
               <button class="reset" aria-label="重播"><svg><use href="#reset"/></svg></button>
             </div>
-            <a class="inspect" href="#reducer"><span data-en="Cutaway">看剖面</span><svg><use href="#arrow"/></svg></a>
+            <a class="inspect" href="#reducer"><span data-en="Section view">剖面视图</span><svg><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
@@ -92,49 +92,49 @@
       <div class="wrap metrics">
         <div><svg><use href="#cube"/></svg><strong>3,007</strong><span data-en="Standard parts">工业标准件</span></div>
         <div><svg><use href="#tools"/></svg><strong>1,483</strong><span data-en="CNC tools">CNC 刀具</span></div>
-        <div><svg><use href="#file"/></svg><strong>21</strong><span data-en="3D file formats">种三维交换格式</span></div>
-        <div><svg><use href="#chip"/></svg><strong data-en="Dual kernel">双内核</strong><span>OCCT + Manifold</span></div>
+        <div><svg><use href="#file"/></svg><strong>21</strong><span data-en="3D CAD formats">三维工程格式</span></div>
+        <div><svg><use href="#chip"/></svg><strong data-en="Dual kernel">双几何内核</strong><span>OCCT + Manifold</span></div>
       </div>
     </div>
 
     <section class="wrap block" id="sandbox">
-      <div class="kicker">PLAYGROUND</div>
-      <h2 data-en="What happens if you change one number?">改一个数，会发生什么？</h2>
+      <div class="kicker">INTERACTIVE DEMOS</div>
+      <h2 data-en="Parametric rebuild, kinematics, and section views">参数重建、运动学与装配剖视</h2>
       <div class="lab">
         <div class="experiments">
-          <button data-scene="gear" aria-pressed="true"><b>01</b><span data-en="Give the gear more holes">给齿轮再开几个孔</span><svg><use href="#arrow"/></svg></button>
+          <button data-scene="gear" aria-pressed="true"><b>01</b><span data-en="Parametric gear &amp; hub holes">齿轮齿数与减重孔阵列</span><svg><use href="#arrow"/></svg></button>
           <div class="setup">
-            <p data-en="Change the hole count. The array redistributes around the hub. Try changing the teeth and watch the profile rebuild.">拖动滑块，减重孔会沿轮毂重新均布。再改一下齿数，看看齿形怎么变。</p>
+            <p data-en="Adjust lightening-hole count and tooth count to rebuild the web array and tooth profile in real time, or switch between single-part, assembly, exploded, and wireframe views.">调整减重孔数与齿数，腹板圆周阵列和渐开线齿廓实时重算；可切换单件、装配试转、爆炸图与线框模式。</p>
             <label><span data-en="Holes">减重孔</span><output for="holes">6</output><input id="holes" type="range" min="3" max="8" value="6"></label>
             <label><span data-en="Teeth">齿数</span><output for="teeth">32</output><input id="teeth" type="range" min="18" max="48" value="32"></label>
             <div class="options">
-              <button data-fit="gear" aria-pressed="true" data-en="Gear">单件</button>
-              <button data-fit="solid" data-en="Assemble">装配试转</button>
-              <button data-fit="explode" data-en="Explode">爆炸图</button>
-              <button data-fit="wire" data-en="Wire">线框</button>
+              <button data-fit="gear" aria-pressed="true" data-en="Part">单件</button>
+              <button data-fit="solid" data-en="Assembly">装配试转</button>
+              <button data-fit="explode" data-en="Exploded">爆炸图</button>
+              <button data-fit="wire" data-en="Wireframe">线框</button>
             </div>
           </div>
-          <button data-scene="bearing" aria-pressed="false"><b>02</b><span data-en="Race the bearing cage">保持架能追上内圈吗？</span><svg><use href="#arrow"/></svg></button>
+          <button data-scene="bearing" aria-pressed="false"><b>02</b><span data-en="Bearing pure-rolling speeds">轴承纯滚动与保持架随动</span><svg><use href="#arrow"/></svg></button>
           <div class="setup">
-            <p data-en="With a fixed outer race and pure rolling contact, the cage travels at about 38% of the inner race speed in this example.">固定外圈，给内圈加速。按这个轴承的节圆和滚珠尺寸，纯滚动时保持架转速约为内圈的 38%。</p>
-            <label><span data-en="Inner race">内圈转速</span><output for="rpm">30 rpm</output><input id="rpm" type="range" min="0" max="120" step="5" value="30"></label>
-            <label><span data-en="Cage">保持架转速</span><output id="cage" for="rpm"></output></label>
+            <p data-en="With the outer ring fixed and balls in slip-free rolling contact, cage speed is set by the ball-to-pitch diameter ratio, about 38.5% of inner-ring speed for this geometry.">外圈固定、滚珠无滑移纯滚动时，保持架公转转速由节圆直径与球径之比决定，此规格下约为内圈转速的 38.5%。</p>
+            <label><span data-en="Inner ring">内圈转速</span><output for="rpm">30 rpm</output><input id="rpm" type="range" min="0" max="120" step="5" value="30"></label>
+            <label><span data-en="Cage speed">保持架转速</span><output id="cage" for="rpm"></output></label>
           </div>
-          <button data-scene="cable" aria-pressed="false"><b>03</b><span data-en="Double the gravity">把线束放进两倍重力场</span><svg><use href="#arrow"/></svg></button>
+          <button data-scene="cable" aria-pressed="false"><b>03</b><span data-en="Flexible cable under gravity">重力场下的柔性线束悬垂</span><svg><use href="#arrow"/></svg></button>
           <div class="setup">
-            <p data-en="Both terminals stay in place. Change gravity and compare how far the cable sags and swings.">两端的位置不变。切换重力，比较线缆中段的下垂和摆动幅度。</p>
+            <p data-en="With both connectors fixed in space, switch between 0g, 1g, and 2g gravity to compare mid-span catenary sag and oscillation.">两端接插件位置固定，切换 0g、1g、2g 重力环境，对比线缆中段的悬链下垂量与摆动幅度。</p>
             <div class="options"><button data-gravity="0">0 g</button><button data-gravity="1" aria-pressed="true">1 g</button><button data-gravity="2">2 g</button></div>
           </div>
-          <button data-scene="assembly" aria-pressed="false"><b>04</b><span data-en="Cut through a two-stage gearbox">剖开一台二级减速器</span><svg><use href="#arrow"/></svg></button>
+          <button data-scene="assembly" aria-pressed="false"><b>04</b><span data-en="Two-stage helical reducer section">二级斜齿减速机轴心剖视</span><svg><use href="#arrow"/></svg></button>
           <div class="setup">
-            <p data-en="How do 40 turns become one? Drag the divider to see through all three shafts. Select the input shaft or output wheel to highlight its section.">输入轴转 40 圈，输出轴为什么只转 1 圈？拖动分界线，沿三根轴的中心看进去。选中输入轴或低速大齿轮，查看橙色高亮的截面。</p>
+            <p data-en="Drag the divider to compare the open housing against the three-shaft section plane, or highlight the input shaft and low-speed gear wheel to inspect bearing supports and meshing.">拖动分割线对照开盖状态与三轴中心剖面，或单独高亮输入轴与低速级大齿轮，查看两级斜齿啮合与轴承支承结构。</p>
             <div class="options views">
               <button data-part="compare" aria-pressed="true" data-en="Compare">剖面对照</button>
               <button data-part="open" data-en="Lid off">开盖</button>
               <button data-part="cut" data-en="Section">轴心剖面</button>
               <button data-part="closed" data-en="Exterior">整机</button>
               <button data-part="shaft" data-en="Input shaft">输入轴</button>
-              <button data-part="wheel" data-en="Low-speed wheel">低速大齿轮</button>
+              <button data-part="wheel" data-en="Output wheel">低速大齿轮</button>
             </div>
           </div>
         </div>
@@ -145,21 +145,21 @@
               <span data-en="40:1 · 261 parts">40:1 · 261 个零件</span>
             </figcaption>
             <div class="reducer-images">
-              <img data-shot="open" loading="lazy" src="assets/images/reducer-open.webp" alt="开盖后可见两对斜齿轮" data-alt="Two pairs of helical gears with the lid removed">
-              <img data-shot="cut" loading="lazy" src="assets/images/reducer-cut.webp" alt="沿输入轴、中间轴和输出轴剖开的装配" data-alt="Section through all three shafts" hidden>
-              <img data-shot="closed" loading="lazy" src="assets/images/reducer-closed.webp" alt="完整箱体和输出轴" data-alt="Closed housing and output shaft" hidden>
-              <img data-shot="shaft" loading="lazy" src="assets/images/reducer-shaft.webp" alt="剖视图中橙色标出输入轴" data-alt="Input shaft highlighted in orange" hidden>
-              <img data-shot="wheel" loading="lazy" src="assets/images/reducer-wheel.webp" alt="剖视图中橙色标出低速级 125 齿大齿轮" data-alt="Low-speed wheel highlighted in orange" hidden>
+              <img data-shot="open" loading="lazy" src="assets/images/reducer-open.webp" alt="开盖后可见两级斜齿轮啮合" data-alt="Two pairs of helical gears with the upper housing removed">
+              <img data-shot="cut" loading="lazy" src="assets/images/reducer-cut.webp" alt="沿输入轴、中间轴、输出轴剖开的装配结构" data-alt="Section plane through input, intermediate, and output shafts" hidden>
+              <img data-shot="closed" loading="lazy" src="assets/images/reducer-closed.webp" alt="合箱后的减速机箱体与输出轴" data-alt="Closed reducer housing and output shaft" hidden>
+              <img data-shot="shaft" loading="lazy" src="assets/images/reducer-shaft.webp" alt="剖视图中橙色高亮高速级输入轴" data-alt="High-speed input shaft highlighted in orange" hidden>
+              <img data-shot="wheel" loading="lazy" src="assets/images/reducer-wheel.webp" alt="剖视图中橙色高亮低速级 125 齿大齿轮" data-alt="125-tooth low-speed output gear highlighted in orange" hidden>
               <div class="divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></div>
-              <input type="range" min="0" max="100" value="36" id="compare" aria-label="拖动对比轴心剖面和开盖图">
+              <input type="range" min="0" max="100" value="36" id="compare" aria-label="拖动分割线对比轴心剖面与开盖视图">
             </div>
             <div class="reducer-caption" aria-live="polite">
-              <span data-caption="compare" data-en="Section on the left · Lid off on the right">左侧剖面 · 右侧开盖</span>
-              <span data-caption="open" data-en="Gear ratio  (168 ÷ 25) × (125 ÷ 21) = 40" hidden>两级传动比 (168 ÷ 25) × (125 ÷ 21) = 40</span>
-              <span data-caption="cut" data-en="Section through the three parallel shafts" hidden>沿三根平行轴的轴心剖开</span>
-              <span data-caption="closed" data-en="Assembled housing and output shaft" hidden>合箱后的整机和输出轴</span>
-              <span data-caption="shaft" data-en="Input shaft · 25-tooth pinion" hidden>输入轴 · 配合 25 齿小齿轮</span>
-              <span data-caption="wheel" data-en="Output wheel · 125 teeth" hidden>低速级大齿轮 · 125 齿</span>
+              <span data-caption="compare" data-en="Section on the left · Open housing on the right">左侧轴心剖面 · 右侧开盖装配</span>
+              <span data-caption="open" data-en="Two-stage tooth ratio  (168 ÷ 25) × (125 ÷ 21) = 40" hidden>两级齿数比 (168 ÷ 25) × (125 ÷ 21) = 40</span>
+              <span data-caption="cut" data-en="Section plane through input, intermediate, and output shafts" hidden>沿输入轴、中间轴、输出轴三轴中心剖切</span>
+              <span data-caption="closed" data-en="Closed housing and output shaft" hidden>合箱状态整机与输出轴端</span>
+              <span data-caption="shaft" data-en="High-speed input shaft · 25-tooth pinion" hidden>高速级输入轴 · 配 25 齿小齿轮</span>
+              <span data-caption="wheel" data-en="Low-speed output gear · 125 teeth" hidden>低速级输出大齿轮 · 125 齿</span>
             </div>
           </figure>
           <div id="lab3d">
@@ -173,29 +173,29 @@
           </div>
         </div>
       </div>
-      <p class="note" data-en="The gearbox views and motion are rendered from the original CAD assembly and gear ratios. The other three demos are browser illustrations.">减速机图片和动画按首版 CAD 装配与齿数比渲染，其余三项为网页交互示意。</p>
-      <p id="unavailable" hidden data-en="WebGL 2 is unavailable. You can still explore the rendered gearbox views.">此浏览器未提供 WebGL 2，仍可查看减速器剖面和装配图。</p>
+      <p class="note" data-en="Note: Gearbox views and animations are rendered directly from the first-pass CAD assembly and actual tooth counts; the first three scenes run live in browser WebGL.">注：减速机各视图与啮合动画均基于首版生成的 CAD 装配体及真实齿数比渲染；前三个场景为浏览器端 WebGL 实时计算演示。</p>
+      <p id="unavailable" hidden data-en="WebGL 2 is unavailable in this browser; showing rendered gearbox views only.">当前浏览器未启用 WebGL 2，仅展示减速机剖面与装配渲染图。</p>
     </section>
 
     <section id="ecosystem" class="block">
       <div class="wrap features">
         <div>
           <div class="kicker">MEKAINISM DESKTOP</div>
-          <h2 data-en="From a mark on a model to a part you can make.">从圈出一个孔，<br>到加工一个零件。</h2>
-          <a class="inline" href="#download"><span data-en="Try the desktop app">试用桌面版</span><svg><use href="#arrow"/></svg></a>
+          <h2 data-en="The 3D model harness for next-gen mechanical engineers">新时代机械工程师的<br>三维模型 Harness</h2>
+          <a class="inline" href="#download"><span data-en="Download desktop beta">下载桌面公测版</span><svg><use href="#arrow"/></svg></a>
         </div>
         <div class="list">
           <details open>
-            <summary><span data-en="Show AI exactly where to edit">用魔法画笔告诉 AI 改哪里</span><svg><use href="#plus"/></svg></summary>
-            <p data-en="Circle a bore in the viewport or Ctrl-select several faces. Send the selection with a request, a STEP file, a drawing or a reference video to your configured AI model.">直接在模型上圈出轴孔，或用 Ctrl 多选几个面，告诉 AI「把这里的孔径改成 20 mm」。还可以附上 STEP、图纸或动作视频，交给你配置的模型参考。</p>
+            <summary><span data-en="Select faces in the 3D viewport for targeted AI edits">视口直接圈选特征，多模态输入改模</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Brush over a bore directly in the viewport or Ctrl-select specific faces and edges to request local dimension changes. Attach STEP models, PDF drawings, or motion videos as context for your configured model.">用画笔在模型表面直接圈出轴承孔，或按住 Ctrl 多选曲面与边线，指定局部尺寸修改；也可同时附上 STEP 模型、PDF 工程图或机构运动视频，一并传给当前配置的模型。</p>
           </details>
           <details>
-            <summary><span data-en="Edit a shaft and update its mating bore">轴径改了，让配合孔跟着变</span><svg><use href="#plus"/></svg></summary>
-            <p data-en="Reference a shaft diameter from another part. Adjust it in a sketch, Java or the modeling DSL and rebuild the linked geometry.">在孔径参数里引用另一个零件的轴径。用三维草图、Java 源码或建模 DSL 改动尺寸，重建时关联零件会一起更新。</p>
+            <summary><span data-en="Cross-part parameter links across 3D sketch, Java, and DSL">跨零件参数引用，代码与草图双向联动</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Reference a shaft diameter directly inside its mating bore. Edit dimensions through 3D spatial sketches, Java source code, or the modeling DSL, and dependent parts update together on incremental rebuild.">配合孔径可直接引用对应轴零件的直径参数。无论通过三维空间草图、Java 参数化源码还是声明式 DSL 修改尺寸，增量重建时上下游关联零件都会同步更新。</p>
           </details>
           <details>
-            <summary><span data-en="Browse parts down to the terminal">从标准件选型到线束端接</span><svg><use href="#plus"/></svg></summary>
-            <p data-en="Browse 3,007 parts, including 619 with internal structure. Try the terminal previews below.">3,007 项标准件里，有 619 项包含内部构造。布线时可以选端子、调路径，细化到七股绞合铜丝。点选下方型号预览端子。</p>
+            <summary><span data-en="3,007 standard parts and stranded cable routing">3,007 项标准件库与铜芯线束布线</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Includes 3,007 standard fasteners, bearings, and components, 619 of them modeled with internal geometry. Route flexible cables with B-spline paths, 7-strand twisted copper cores, and matched terminals:">内置紧固件、轴承、连接器等 3,007 项标准件，其中 619 项带有完整内部结构。柔性线束向导支持两端端子配型、空间路径调节与 7 股绞合铜丝分层建模。点击下方型号预览端子：</p>
             <div class="terminals">
               <img id="terminal" loading="lazy" src="assets/icons/terminal/preview/XT60_POWER_PLUG.png" alt="XT60">
               <div class="options">
@@ -211,12 +211,12 @@
             </div>
           </details>
           <details>
-            <summary><span data-en="Check machining and export drawings">检查可制造性，交付图纸和模型</span><svg><use href="#plus"/></svg></summary>
-            <p data-en="Choose from 16 categories of CNC tools, check machinability or prepare a 3D print. Generate section drawings and export STEP AP242, AP214 or AP203 for your supplier.">从 16 类 CNC 刀具中选刀，做可制造性检查，或为 3D 打印排盘。生成带剖视和公差标注的工程图，按供应商要求导出 STEP AP242、AP214 或 AP203。</p>
+            <summary><span data-en="Machinability checks, 2D drawings, and STEP export">DFM 可制造性检查、工程图与 STEP 导出</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Run CNC machinability checks against 1,483 tools across 16 categories or lay out beds for 3D printing. Generate sectioned engineering drawings with tolerances, and export STEP AP242, AP214, or AP203 for machining vendors.">内置 16 大类共 1,483 把 CNC 刀具参数，支持机加工可制造性检查（DFM）与 3D 打印排盘；可生成带剖视图与尺寸公差的机械工程图，并按外协加工要求区分导出 STEP AP242、AP214 或 AP203。</p>
           </details>
           <details id="developer">
-            <summary><span data-en="Developer tools and plug-in SDK">开发者工具与插件 SDK</span><svg><use href="#plus"/></svg></summary>
-            <p data-en="Generate a Java plug-in template inside Mekainism. Listen for successful rebuilds, register a panel and install the plug-in as a JAR.">在桌面端生成 Java 插件模板，监听模型重建事件，注册自己的侧栏面板。打成 JAR 后即可安装。下面的回调会记录当前工作台版本。</p>
+            <summary><span data-en="Java plugin SDK and custom dockable panels">Java 插件 SDK 与右侧停靠面板扩展</span><svg><use href="#plus"/></svg></summary>
+            <p data-en="Create a Java plugin project inside Mekainism, subscribe to model rebuild events, register custom right-hand tool panels, and load packaged JARs at runtime without restarting.">可在软件内直接创建 Java 插件工程模板，订阅模型编译与重建事件、注册右侧停靠工具面板，打成 .jar 包即可在运行时安装启用。</p>
             <pre><code>public void onActivate(PluginContext ctx) {
     ctx.addModelBuildListener((project, doc) -&gt;
         ctx.log("Rebuilt in " + ctx.hostVersion()));
@@ -228,36 +228,36 @@
 
     <section id="download" class="wrap block">
       <div class="kicker">PUBLIC BETA &nbsp; / &nbsp; v3.2.1</div>
-      <h2 data-en="What will you build first?">你的第一件作品，会是什么？</h2>
-      <p data-en="Windows 10 / 11 x64 · Java included · 16 GB of RAM and OpenGL 3.3+ recommended">Windows 10 / 11 x64 · 无需另装 Java · 建议 16 GB 内存、支持 OpenGL 3.3 及以上的显卡</p>
+      <h2 data-en="Download Mekainism for Windows">下载 Mekainism 桌面版</h2>
+      <p data-en="Windows 10 / 11 (x64) · Bundled JDK 17 and native kernels · 16 GB RAM and OpenGL 3.3+ GPU recommended">Windows 10 / 11 (x64) · 内置 JDK 17 与原生几何库，免配环境 · 建议 16 GB 内存及 OpenGL 3.3+ 显卡</p>
       <div class="cta">
         <a class="button primary" href="https://github.com/LtSeed/Mekainism/releases/download/v3.2.1/Mekainism-3.2.1-win-x64-Setup.exe"><svg><use href="#win"/></svg><span data-en="Windows installer">下载安装包</span><small>.exe</small></a>
         <a class="button" href="https://github.com/LtSeed/Mekainism/releases/download/v3.2.1/Mekainism-3.2.1-win-x64-Portable.zip"><svg><use href="#download-icon"/></svg><span data-en="Portable edition">免安装便携版</span><small>.zip</small></a>
       </div>
       <details class="hashes">
-        <summary><span data-en="Verify downloads with SHA-256">查看 SHA-256 校验值</span><svg><use href="#plus"/></svg></summary>
+        <summary><span data-en="SHA-256 checksums">查看 SHA-256 校验值</span><svg><use href="#plus"/></svg></summary>
         <p>Setup.exe <code>998d577af820b0d7b8e3df33e00f22c4c1132112789e161576a8ee544ba4a9e9</code><button data-en="Copy">复制</button></p>
         <p>Portable.zip <code>5b38f03d9234ef2cc75e876842b883299e9af9b40b4180e61dd6e1bdd8a3b876</code><button data-en="Copy">复制</button></p>
       </details>
-      <p class="note" data-en="All features are free during public beta. The beta license ends when the stable version is released.">公开测试期间全功能免费。正式版发布后，公测版许可终止。</p>
+      <p class="note" data-en="All features are free during the public beta. Beta licenses expire once the stable version ships, with in-app update prompts.">公测期间全部功能免费开放；正式版发布后公测版许可停止，可通过软件内检查更新升级。</p>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <a class="brand" href="#top"><img src="assets/icons/mark.svg" alt="">Mekainism</a>
+      <a class="brand" href="#top"><img src="assets/icons/mark.svg" alt=""><span>Mek<em>ai</em>nism</span></a>
       <a href="https://github.com/LtSeed/Mekainism/releases/latest"><span data-en="Releases">版本记录</span><svg><use href="#external"/></svg></a>
       <a href="https://github.com/LtSeed/Mekainism/issues/new/choose"><span data-en="Feedback">问题反馈</span><svg><use href="#external"/></svg></a>
       <a href="https://github.com/LtSeed/Mekainism">GitHub<svg><use href="#external"/></svg></a>
     </div>
   </footer>
   <dialog id="prompt" aria-labelledby="prompt-title">
-    <div><strong id="prompt-title" data-en="Original prompt in Chinese">建模原话</strong><button class="close" aria-label="关闭" autofocus><svg><use href="#plus"/></svg></button></div>
+    <div><strong id="prompt-title" data-en="Original Chinese prompt">生成该装配体的原始提示词</strong><button class="close" aria-label="关闭" autofocus><svg><use href="#plus"/></svg></button></div>
     <blockquote lang="zh-CN">一个二级斜齿轮减速机构，要求做出来就能使用，所有要求打到行业标准水平，包含所有必要的特征与机构，例如油孔和油尺等。减速比40，输入1KNM，100rpm额定，设计寿命8年</blockquote>
-    <button id="copy-prompt" class="button" data-en="Copy prompt">复制原话</button>
-    <p data-en="The film uses the first CAD build and the project’s gear ratios. Service life and performance are design targets, not test results.">短片按首版装配和项目传动比渲染。原话里的寿命、性能等是设计目标，尚未经过实物验证。</p>
+    <button id="copy-prompt" class="button" data-en="Copy prompt">复制提示词</button>
+    <p data-en="Note: Video and section views are rendered from the first-pass CAD assembly using its actual tooth counts. Torque rating and service life in the prompt are input design targets, not bench-tested values.">注：演示视频与剖面图均由首次生成的 CAD 装配体按实际齿数比渲染；提示词中的额定扭矩与设计寿命为输入目标参数，未经实物台架测试。</p>
   </dialog>
   <dialog id="film" aria-labelledby="film-title">
-    <div><strong id="film-title" data-en="Mekainism  /  Inside the 40:1 gearbox">Mekainism &nbsp; / &nbsp; 拆开 40∶1 二级减速机</strong><button class="close" aria-label="关闭" autofocus><svg><use href="#plus"/></svg></button></div>
+    <div><strong id="film-title" data-en="Mekainism  /  40:1 Two-Stage Helical Gearbox Demo">Mekainism &nbsp; / &nbsp; 40:1 二级斜齿减速机开盖与啮合演示</strong><button class="close" aria-label="关闭" autofocus><svg><use href="#plus"/></svg></button></div>
     <video controls playsinline preload="none" src="assets/videos/drive.mp4"></video>
   </dialog>
 </body>
