@@ -1,0 +1,125 @@
+name: Sync README with Latest Release
+
+on:
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout README and release notes (sparse)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            README.md
+            RELEASE_NOTES_*.md
+          sparse-checkout-cone-mode: false
+
+      - name: Update README.md from latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from pathlib import Path
+
+          repo = os.environ["REPO"]
+          token = os.environ["GH_TOKEN"]
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/releases/latest",
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {token}",
+                  "User-Agent": "mekainism-readme-sync",
+              },
+          )
+          with urllib.request.urlopen(req) as resp:
+              rel = json.loads(resp.read().decode("utf-8"))
+
+          tag = rel["tag_name"]
+          ver = tag.lstrip("v")
+          assets = rel.get("assets", [])
+
+          setup_asset = next((a for a in assets if a["name"].endswith("-Setup.exe")), None)
+          portable_asset = next((a for a in assets if a["name"].endswith("-Portable.zip")), None)
+          sha_asset = next((a for a in assets if a["name"] == "SHA256SUMS.txt"), None)
+
+          setup_name = setup_asset["name"] if setup_asset else f"Mekainism-{ver}-win-x64-Setup.exe"
+          setup_url = setup_asset["browser_download_url"] if setup_asset else f"https://github.com/{repo}/releases/latest"
+          portable_name = portable_asset["name"] if portable_asset else f"Mekainism-{ver}-win-x64-Portable.zip"
+          portable_url = portable_asset["browser_download_url"] if portable_asset else f"https://github.com/{repo}/releases/latest"
+          sha_url = sha_asset["browser_download_url"] if sha_asset else f"https://github.com/{repo}/releases/latest/download/SHA256SUMS.txt"
+
+          notes_file = Path(f"RELEASE_NOTES_{tag}.md")
+          body = (rel.get("body") or "").strip()
+          if body and not notes_file.exists():
+              notes_file.write_text(body + "\n", encoding="utf-8")
+
+          readme_path = Path("README.md")
+          readme = readme_path.read_text(encoding="utf-8")
+
+          latest_block = f"""<!-- LATEST_RELEASE:START -->
+          前往 **[GitHub Releases](https://github.com/{repo}/releases/latest)** 获取最新桌面发行版（当前最新公测发行版：**{tag}**）：
+
+          | 发行文件 | 适用场景 | 说明 |
+          | --- | --- | --- |
+          | [`{setup_name}`]({setup_url}) | **Windows 安装向导（推荐）** | 自包含安装包，支持**完整安装 / 精简安装 / 自定义勾选内置标准件库与 CNC 刀具库**，自动识别已安装目录并清理旧版运行库残留完成覆盖升级 |
+          | [`{portable_name}`]({portable_url}) | **免安装便携版** | 解压后直接运行 `Mekainism.exe`，无需管理员权限 |
+          | [`SHA256SUMS.txt`]({sha_url}) | **完整性校验** | 发行包对应的 SHA-256 校验值 |
+          <!-- LATEST_RELEASE:END -->"""
+          latest_block = "\n".join(line.lstrip() for line in latest_block.splitlines())
+
+          readme = re.sub(
+              r"<!-- LATEST_RELEASE:START -->.*?<!-- LATEST_RELEASE:END -->",
+              latest_block,
+              readme,
+              flags=re.S,
+          )
+
+          # Rebuild changelog links in descending version order (top 5)
+          def ver_key(p: Path):
+              m = re.search(r"v(\d+)\.(\d+)\.(\d+)", p.name)
+              return tuple(int(x) for x in m.groups()) if m else (0, 0, 0)
+
+          note_files = sorted(Path(".").glob("RELEASE_NOTES_v*.md"), key=ver_key, reverse=True)[:5]
+          if note_files:
+              links = []
+              for p in note_files:
+                  t = p.stem.replace("RELEASE_NOTES_", "")
+                  links.append(f"[{t} 更新说明]({p.name})")
+              if len(links) > 1:
+                  joined = "、".join(links[:-1]) + " 与 " + links[-1]
+              else:
+                  joined = links[0]
+              notes_block = (
+                  "<!-- RELEASE_NOTES_LINKS:START -->\n"
+                  f"- **版本更新日志**：详见仓库内 {joined}，或在软件顶部菜单点击「**关于 → 检查更新…**」在线升级。\n"
+                  "<!-- RELEASE_NOTES_LINKS:END -->"
+              )
+              readme = re.sub(
+                  r"<!-- RELEASE_NOTES_LINKS:START -->.*?<!-- RELEASE_NOTES_LINKS:END -->",
+                  notes_block,
+                  readme,
+                  flags=re.S,
+              )
+
+          readme_path.write_text(readme, encoding="utf-8")
+          PY
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md RELEASE_NOTES_*.md
+          if git diff --cached --quiet; then
+            echo "README.md is already up to date."
+          else
+            git commit -m "docs: sync README with latest release [skip ci]"
+            git push
+          fi
