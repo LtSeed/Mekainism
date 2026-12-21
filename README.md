@@ -96,7 +96,7 @@ public final class BomAuditPlugin implements MekainismPlugin {
 | --- | --- | --- |
 | [`Mekainism-3.3.4-win-x64-Setup.exe`](https://github.com/LtSeed/Mekainism/releases/download/v3.3.4/Mekainism-3.3.4-win-x64-Setup.exe) | **Windows 安装向导（推荐）** | 自包含安装包，支持**完整安装 / 精简安装 / 自定义勾选内置标准件库与 CNC 刀具库**，自动识别已安装目录并清理旧版运行库残留完成覆盖升级 |
 | [`Mekainism-3.3.4-win-x64-Portable.zip`](https://github.com/LtSeed/Mekainism/releases/download/v3.3.4/Mekainism-3.3.4-win-x64-Portable.zip) | **免安装便携版** | 解压后直接运行 `Mekainism.exe`，无需管理员权限 |
-| [`SHA256SUMS.txt`](https://github.com/LtSeed/Mekainism/releases/latest/download/SHA256SUMS.txt) | **完整性校验** | 发行包对应的 SHA-256 校验值 |
+| [`SHA256SUMS.txt`](https://github.com/LtSeed/Mekainism/releases/download/v3.3.4/SHA256SUMS.txt) | **完整性校验** | 发行包对应的 SHA-256 校验值 |
 <!-- LATEST_RELEASE:END -->
 
 ### 运行环境与数据目录
