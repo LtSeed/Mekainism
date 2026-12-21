@@ -89,18 +89,22 @@ public final class BomAuditPlugin implements MekainismPlugin {
 
 ## 下载与安装
 
-前往 **[GitHub Releases](https://github.com/LtSeed/Mekainism/releases/latest)** 获取最新桌面发行版（当前最新公测发行版：**v3.3.0**）：
+<!-- LATEST_RELEASE:START -->
+前往 **[GitHub Releases](https://github.com/LtSeed/Mekainism/releases/latest)** 获取最新桌面发行版（当前最新公测发行版：**v3.3.4**）：
 
 | 发行文件 | 适用场景 | 说明 |
 | --- | --- | --- |
-| [`Mekainism-3.3.0-win-x64-Setup.exe`](https://github.com/LtSeed/Mekainism/releases/download/v3.3.0/Mekainism-3.3.0-win-x64-Setup.exe) | **Windows 安装向导（推荐）** | 自包含安装包，支持**完整安装 / 精简安装 / 自定义勾选内置标准件库与 CNC 刀具库**，自动识别已安装目录并清理旧版运行库残留完成覆盖升级 |
-| [`Mekainism-3.3.0-win-x64-Portable.zip`](https://github.com/LtSeed/Mekainism/releases/download/v3.3.0/Mekainism-3.3.0-win-x64-Portable.zip) | **免安装便携版** | 解压后直接运行 `Mekainism.exe`，无需管理员权限 |
-| [`SHA256SUMS.txt`](https://github.com/LtSeed/Mekainism/releases/download/v3.3.0/SHA256SUMS.txt) | **完整性校验** | 发行包对应的 SHA-256 校验值 |
+| [`Mekainism-3.3.4-win-x64-Setup.exe`](https://github.com/LtSeed/Mekainism/releases/download/v3.3.4/Mekainism-3.3.4-win-x64-Setup.exe) | **Windows 安装向导（推荐）** | 自包含安装包，支持**完整安装 / 精简安装 / 自定义勾选内置标准件库与 CNC 刀具库**，自动识别已安装目录并清理旧版运行库残留完成覆盖升级 |
+| [`Mekainism-3.3.4-win-x64-Portable.zip`](https://github.com/LtSeed/Mekainism/releases/download/v3.3.4/Mekainism-3.3.4-win-x64-Portable.zip) | **免安装便携版** | 解压后直接运行 `Mekainism.exe`，无需管理员权限 |
+| [`SHA256SUMS.txt`](https://github.com/LtSeed/Mekainism/releases/latest/download/SHA256SUMS.txt) | **完整性校验** | 发行包对应的 SHA-256 校验值 |
+<!-- LATEST_RELEASE:END -->
 
 ### 运行环境与数据目录
 - **系统环境**：Windows 10 / 11 (x64)，建议 16 GB 以上内存及支持 OpenGL 3.3+ 的独立或集成显卡；安装包已内置 JDK 17、48 项原生 OCCT 动态库与智能建模运行时，无需额外配置 Java 或编译环境。
 - **用户数据隔离**：本地工程配置、大模型路由密钥、自定义标准件分类与第三方插件均独立保存在 `%USERPROFILE%\.3dm4j-studio\` 下，覆盖升级主程序时完整保留；卸载向导支持按需勾选保留或清理个人配置。
-- **版本更新日志**：详见仓库内 [v3.3.0 更新说明](RELEASE_NOTES_v3.3.0.md)、[v3.2.1 更新说明](RELEASE_NOTES_v3.2.1.md)、[v3.2.0 更新说明](RELEASE_NOTES_v3.2.0.md) 与 [v3.0.0 更新说明](RELEASE_NOTES_v3.0.0.md)，或在软件顶部菜单点击「**关于 → 检查更新…**」在线升级。
+<!-- RELEASE_NOTES_LINKS:START -->
+- **版本更新日志**：详见仓库内 [v3.3.4 更新说明](RELEASE_NOTES_v3.3.4.md)、[v3.3.0 更新说明](RELEASE_NOTES_v3.3.0.md)、[v3.2.1 更新说明](RELEASE_NOTES_v3.2.1.md)、[v3.2.0 更新说明](RELEASE_NOTES_v3.2.0.md) 与 [v3.0.0 更新说明](RELEASE_NOTES_v3.0.0.md)，或在软件顶部菜单点击「**关于 → 检查更新…**」在线升级。
+<!-- RELEASE_NOTES_LINKS:END -->
 
 ---
 
